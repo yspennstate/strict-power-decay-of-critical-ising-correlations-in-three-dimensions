@@ -7,6 +7,7 @@
   \def\refkindprop{Proposition}
   \def\refkindlem{Lemma}
   \def\refkindthm{Theorem}
+  \def\refkindcor{Corollary}
   \def\refkindeq{Equation}
   \def\refwithkind##1:##2\endrefkind{\csname refkind##1\endcsname~\ref{##1:##2}}
   \def\cref##1{\refwithkind##1\endrefkind}
@@ -35,6 +36,10 @@ two-point limit and Wick four-point limits. On these scales the normalized
 capacity of a source trail must vanish in expectation. We obtain a
 positive lower bound by predicting the location of the trail in flat
 regions and estimating the capacity remaining at each successive scale.
+Together with a lower bound of Duminil-Copin and Panis, the result gives
+$c(1+|x|)^{-2+\varepsilon}\le G(x)\le C(1+|x|)^{-1-\varepsilon}$.
+A separate argument, which predicts spin averages across the boundary of a
+cube, improves the lower bound to $G(x)\ge c(1+|x|)^{-3/2}$.
 \end{abstract}
 
 \noindent\textit{2020 Mathematics Subject Classification.} 82B20, 82B27, 60K35.
@@ -78,7 +83,20 @@ $x\in\mathbb Z^3$,
 \]
 \end{theorem}
 
+In words, the critical two-point function decays strictly faster than the
+Newton kernel $1/|x|$; in the language of critical exponents, $\eta>0$.
+
 In particular, if $G(x)=|x|^{-1-\eta+o(1)}$, then $\eta>0$.
+Combined with the lower bound of Duminil-Copin and Panis~\cite{DCP},
+\cref{thm:main} gives the two-sided bound
+$c(1+|x|)^{-2+\varepsilon}\le G(x)\le C(1+|x|)^{-1-\varepsilon}$
+conjectured by Duminil-Copin~\cite[Conjecture~5]{DCPIMS}; see
+\cref{cor:twosided} and \cref{cor:exponents}.
+Independently of \cref{thm:main}, \cref{thm:lower} gives
+$G(x)\ge c(1+|x|)^{-3/2}$, so $\eta\le1/2$ whenever $\eta$ exists.
+Duminil-Copin and Panis~\cite[Theorem~1.5]{DCP} proved $\eta\le1/2$ under
+the assumption that $\eta$ exists; \cref{thm:lower} removes that assumption. Together with \cref{thm:main} this gives
+the window of \cref{cor:window}.
 Related work concerns polynomial one-arm decay~\cite{Pei}, rotational
 invariance~\cite{Qiu}, bounds on the critical coupling~\cite{QiuK}
 and a proposed value of the correlation-length exponent~\cite{Liivand}.
@@ -146,8 +164,11 @@ The product of factorial weights is accounted for by using the weight of
 the total and counting colourings into two currents. On common edges a
 path chosen from the total can have its colours switched, toggling both
 parities at its endpoints. This preserves the total and is involutive.
+This is the switching lemma of Griffiths, Hurst and Sherman~\cite{GHS};
+for its use in random-current form see~\cite{Aizenman82}.
 
-All monomial expectations are nonnegative. They increase with couplings
+All monomial expectations are nonnegative. They increase with couplings,
+as in the inequalities of Griffiths~\cite{Griffiths67} and Kelly and Sherman~\cite{KellySherman},
 because the derivative in $J_{uv}$ equals
 $\langle\sigma_A\sigma_u\sigma_v\rangle-
 \langle\sigma_A\rangle\langle\sigma_u\sigma_v\rangle\ge0$.
@@ -161,7 +182,8 @@ and dropping the connection requirement gives by induction
  0\le\langle\sigma_A\rangle\le
  \sum_{\pi}\prod_{\{i,j\}\in\pi}\langle\sigma_{x_i}\sigma_{x_j}\rangle .
 \end{equation}
-The sum runs over pairings of list indices. Equal sites may first be paired
+The sum runs over pairings of list indices. This Gaussian bound is due to
+Newman~\cite{Newman75}. Equal sites may first be paired
 at cost one. In boxes use $J_e=\beta$ on nearest-neighbour edges. For plus boundary
 conditions attach exterior bonds to one extra vertex, the ghost, fixed to
 plus. By spin symmetry the magnetization is the correlation with the
@@ -189,12 +211,12 @@ $\tanh(h+\beta)-\tanh(h-\beta)\le2\tanh\beta$.
 Iterating up to the boundary distance gives zero limiting difference
 if $6\tanh\beta<1$.
 
-\subsection{Reflection estimates}
+\subsection{Reflection estimates}\label{subsec:reflection}
 
 Use normals $d$ among the signed coordinate vectors and their pairwise
 sums on distinct axes. Reflection $\theta$ in $x\cdot d=k$ for an integer
 $k$ preserves the lattice. For a coordinate normal allow also half-integer
-$k$. Reflection positivity means $\mathbb E[\overline{(\theta F)}F]\ge0$
+$k$. Reflection positivity~\cite{FILS,FSS} means $\mathbb E[\overline{(\theta F)}F]\ge0$
 for functions supported on one closed side. In a symmetric box with a
 site plane, condition on the spins there. The open sides are independent
 mirrors since no edge jumps the plane. For a bond plane, expansion of
@@ -215,6 +237,7 @@ $(a+b,0)$ in $x_1-x_2=a$ for $a,b\ge0$ and repeating gives
 \begin{equation}\label{eq:axis}
  g(|x|_1)\le G(x)\le g(|x|_\infty).
 \end{equation}
+Comparisons of this kind go back to Messager and Miracle-Sol\'e~\cite{MMS}.
 
 On the half-space $x\cdot d\ge0$ use the inner product
 $\mathbb E[\overline{(\theta F)}H]$ at $k=0$, quotient by zero norm and
@@ -264,7 +287,7 @@ the whole torus average. Jensen's inequality over translates bounds it
 by that of any fixed smaller cube average. After $D\to\infty$ the latter
 tends to zero with cube size, since $G_\beta(x)\to0$ by conditioning
 outside a box about zero excluding $x$ and using the plus bound.
-Taking $r=1$ thus gives $1\le C/\beta$ throughout $\beta<\beta_c$ and
+Taking $r=1$ thus gives $1\le C/\beta$ throughout $0<\beta<\beta_c$ and
 proves finiteness. Taking $\beta\uparrow\beta_c$ after the torus limit,
 the cube estimate and \cref{eq:axis} imply
 \begin{equation}\label{eq:ir}
@@ -519,6 +542,9 @@ extra distribution occurs at the origin. Hence the limiting density has
 transform $|k|^{-2}$ and is $1/(4\pi |x|)$. This last identity follows
 by integrating $\exp(-m|x|)/|x|$ in spherical coordinates, obtaining
 $4\pi/(m^2+|k|^2)$, and letting $m\downarrow0$.
+By equicontinuity every subsequence of the scales has a further
+subsequence converging locally uniformly off zero, and every such limit
+is $1/(4\pi|x|)$, so the whole sequence converges.
 Evaluation at $e_1$ now gives $a\sim\lambda_R/(2\pi R)$ and proves
 \cref{eq:scale}.
 \end{proof}
@@ -539,6 +565,11 @@ On a subsequence of \cref{lem:newton}, at every generic quartet,
  \sum_\pi\prod_{\{i,j\}\in\pi}|x_i-x_j|^{-1}.
 \end{equation}
 \end{lemma}
+For a quantum field whose two-point function is that of the massless
+free field, the corresponding statement is the Jost--Schroer theorem in
+the zero-mass form of Pohlmeyer~\cite{Pohlmeyer}. Here the input is
+the Coulomb limit of \cref{lem:newton} together with reflection
+positivity of the lattice model.
 \begin{proof}
 Fix an axis called time, and ordered times with each gap at least
 $\rho R$ on the lattice. Across a gap of length $k$, write the
@@ -632,7 +663,9 @@ as masses when normalized by $Z_\varnothing^2$. Consequently
 \[
     0\le W-H\le 2\min_\pi\prod_{\{i,j\}\in\pi}|x_i-x_j|^{-1}
 \]
-almost everywhere. The bound is locally bounded even near the three
+almost everywhere. The lower bound is the Lebowitz inequality~\cite{Lebowitz74};
+the upper bound is the random-current estimate of~\cite{Aizenman82}.
+The bound is locally bounded even near the three
 fixed points, by using a different pairing at each, and tends to zero
 at infinity. It holds on the regular open set by continuity.
 
@@ -893,7 +926,7 @@ even for all children.
 \begin{lemma}\label{lem:interior}
 On entrance to $Q$, for $z\in B(o_Q,1.2s)$,
 \begin{equation}\label{eq:interior}
- c_0\chi_s\le\sum_{u\in D_Q}F_H(z,u)\le C_0\chi_s .
+ c_{\rm int}\chi_s\le\sum_{u\in D_Q}F_H(z,u)\le C_0\chi_s .
 \end{equation}
 \end{lemma}
 \begin{proof}
@@ -912,7 +945,9 @@ On the complement the first current has a path inside $D_0$ from
 $z$ to a face. For each face the limiting mass of that event is at
 most $G(z-\theta u)$ with reflection in its plane. Indeed in a box
 symmetric about the plane fold the two halves of the first current
-onto each other. The component of $z$ in the fold reaches the plane.
+onto each other. The original event is contained in the event that the
+component of $z$ in the folded current reaches the plane, so it suffices to
+bound the mass of the latter.
 In the labelled folded counts the two original sides give two colours
 of equal edge weights. Switch sides along a path determined by the
 fold from $z$ to its first plane contact. This moves the source at
@@ -924,11 +959,11 @@ on absent edges. The mass with a prescribed set absent is the spin
 expectation of $\sigma_z\sigma_u$ times the exponential cancelling
 those couplings. Finally $|z-\theta u|_\infty\ge s$, proving the claim.
 
-Sum on $|u-z|_\infty\le\lfloor b s\rfloor$ for small fixed $b>0$
-so this cube lies in $D_Q$. For $bs\ge2$ the result is at least
-$\chi_{\lfloor bs\rfloor}-C(bs)^3 g(s)\ge(c b^2-C' b^3)\chi_s$
-by \cref{eq:nested}, with constants independent of $b$.
-Choose $b$ small enough. For the remaining bounded $s$ use the diagonal.
+Sum on $|u-z|_\infty\le\lfloor \kappa s\rfloor$ for small fixed $\kappa>0$
+so this cube lies in $D_Q$. For $\kappa s\ge2$ the result is at least
+$\chi_{\lfloor \kappa s\rfloor}-C(\kappa s)^3 g(s)\ge(c \kappa^2-C' \kappa^3)\chi_s$
+by \cref{eq:nested}, with constants independent of $\kappa$.
+Choose $\kappa$ small enough. For the remaining bounded $s$ use the diagonal.
 \end{proof}
 
 \subsection{Prediction from two entrances}
@@ -1053,12 +1088,12 @@ a count of distances within fibres of a projection. Length on the
 projection axis may be read as outer length.
 
 \begin{lemma}\label{lem:bend}
-Fix $A\ge1$, $0<\epsilon\le1$, $K\ge1$ and a power of two $L\ge2$.
+Fix $A\ge1$, $0<\zeta\le1$, $K\ge1$ and a power of two $L\ge2$.
 Let $\Lambda$ be the image of a polygonal curve of length at most $Kt$.
 Fix a unit direction and use coordinates with that direction first.
 For $r=t L^{-k}$ let $E_r$ consist of all real $u$ with
 $|u-v_1|\le r$ for some $v\in\Lambda$ such that
-$\Lambda\cap B(v,Ar)$ is contained in no closed $\epsilon r$-tube
+$\Lambda\cap B(v,Ar)$ is contained in no closed $\zeta r$-tube
 about a line. Then
 \[
      \sum_{k=0}^{M-1}|E_{tL^{-k}}|=o(M)t
@@ -1092,7 +1127,7 @@ length $Dr$ in the dyadic grids translated by zero and by $1/3$,
 taking all intervals meeting $[0,H]$. The endpoint sets are separated
 by at least $Dr/3$, so each parameter belongs to an interval with
 distances at least $Dr/8$ from both ends. Choose $\rho>0$ with
-$(1+D)\rho<\epsilon/[32(A+2)]$. Flag the first-coordinate projections
+$(1+D)\rho<\zeta/[32(A+2)]$. Flag the first-coordinate projections
 of the following curve pieces, enlarging them by $(A+1)r$ on both
 sides.
 \begin{enumerate}
@@ -1119,21 +1154,21 @@ $Dr/8$ in parameter. Each such point lies within $(1+D)\rho r$
 of the corresponding affine point, allowing for the error in the
 first coordinate too.
 
-Choose $w$ at distance greater than $\epsilon r$ from the line for
+Choose $w$ at distance greater than $\zeta r$ from the line for
 $v$. At the first coordinate of $w$ the two affine maps differ by
-at least $(\epsilon-(1+D)\rho)r$. By linear extrapolation one of the
+at least $(\zeta-(1+D)\rho)r$. By linear extrapolation one of the
 two endpoints of $[u-r,u+r]$ has difference at least
-$\epsilon r/[2(A+2)]$, since $|w_1-u|\le(A+1)r$. On a subinterval
-of length at least $\epsilon r/[16D(A+2)]$ the difference is at
-least $\epsilon r/[4(A+2)]$. There are therefore two actual points
+$\zeta r/[2(A+2)]$, since $|w_1-u|\le(A+1)r$. On a subinterval
+of length at least $\zeta r/[16D(A+2)]$ the difference is at
+least $\zeta r/[4(A+2)]$. There are therefore two actual points
 in each of those fibres separated by between $c r$ and $C r$, with
-$c=\epsilon/[8(A+2)]$ and $C=2D+A$, where the upper bound follows from
+$c=\zeta/[8(A+2)]$ and $C=2D+A$, where the upper bound follows from
 the $1$-Lipschitz property of $\gamma$ on $I_v$ and $I_w$ together with
 $|v-w|\le Ar$.
 
 Let $P_r$ be the set of coordinates with such a pair. It is compact
 by compactness of the curve and the distance restrictions. The length
-of the unflagged portion of $E_r$ is at most $C_{A,D,\epsilon}|P_r|$.
+of the unflagged portion of $E_r$ is at most $C_{A,D,\zeta}|P_r|$.
 Indeed take a maximal disjoint family of intervals of radius $r$
 centred on this portion. Their triples cover it and each interval
 contains the indicated amount of $P_r$.
@@ -1215,7 +1250,7 @@ no closed $r/(2L)$-tube about a line. Otherwise approximating each
 test vertex to within $8s$ would give flatness since
 $8s+r/(2L)<r/L$. As $|v'_1-u|\le8s+1\le r$, this puts $u$ in
 the enlarged projected set in \cref{lem:bend} with $A=60$ and
-$\epsilon=1/(2L)$.
+$\zeta=1/(2L)$.
 
 Only a bounded number of the $M$ levels, for fixed $L$, fail the
 displayed restrictions. Count those levels for every $u$ and the
@@ -1241,7 +1276,7 @@ Choose the constants above with
 \]
 For each leaf mark the last node of its branch maximizing
 $\mu(v)b^{(1+\delta)n}$ over depths $n$. The maximum is at least
-one because of the root. If $v$ has depth $n\ge1$ and $h$ large
+one because of the root. If the marked node $v$ has depth $n\ge1$ and $h$ large
 strict ancestors, then
 \[
     1\le\mu(v)b^{(1+\delta)n}\le \exp(n)c_0^{-n} K^{-h}.
@@ -1296,6 +1331,291 @@ Its expectation is at least $1/2$. This proves \cref{eq:positive},
 contradicting \cref{eq:vanish} and completing the proof of
 \cref{thm:main}.
 
+\section{Two-sided bounds}\label{sec:twosided}
+
+Duminil-Copin and Panis~\cite[Theorem~1.3]{DCP} proved a lower bound
+on the two-point function in every dimension $d\ge3$, in terms of the
+susceptibility on a box and a weighted sum of the axial correlations.
+At $\beta_c$ the sharp length of~\cite[Definition~1.1]{DCP} is
+infinite, so in three dimensions their inequality reads as follows:
+there are $c_1>0$ and $N_1<\infty$ such that for every $n\ge N_1$,
+\begin{equation}\label{eq:dcp}
+ g(n)\ge\frac{c_1/\beta_c}{\chi_{4n}+n\sum_{k=0}^{4n}(k+2)g(k)} .
+\end{equation}
+Their correlations are those of the infinite-volume state at $\beta_c$,
+which is unique by~\cite{ADS}. Inserted into \cref{eq:dcp},
+\cref{thm:main} gives the two-sided bound conjectured by
+Duminil-Copin~\cite[Conjecture~5]{DCPIMS}.
+
+\begin{corollary}\label{cor:twosided}
+Let $\varepsilon$ be as in \cref{thm:main}, decreased if necessary so
+that $\varepsilon\le1/2$. There are $c>0$ and $C<\infty$ such that for
+every $x\in\mathbb Z^3$,
+\[
+ c(1+|x|)^{-2+\varepsilon}\le G(x)\le C(1+|x|)^{-1-\varepsilon}.
+\]
+\end{corollary}
+
+\begin{proof}
+The upper bound is \cref{thm:main}. The sup-norm sphere of radius $k$
+has at most $C(1+k)^2$ sites, so \cref{thm:main} gives
+\[
+ \chi_{4n}\le C\sum_{k=0}^{4n}(1+k)^{1-\varepsilon}\le C'n^{2-\varepsilon},
+ \qquad
+ n\sum_{k=0}^{4n}(k+2)g(k)\le Cn\sum_{k=0}^{4n}(1+k)^{-\varepsilon}
+ \le C'n^{2-\varepsilon}
+\]
+for $n\ge1$, using $\varepsilon<1$ in both sums. By \cref{eq:dcp},
+$g(n)\ge c\,n^{-2+\varepsilon}$ for $n\ge N_1$. For $n<N_1$ the
+correlation $g(n)$ is positive, since it is at least
+$\tanh(\beta_c)^n$ by the Griffiths inequality applied to a path
+along the axis. Hence $g(n)\ge c(1+n)^{-2+\varepsilon}$ for all $n\ge0$
+after decreasing $c$. The lower inequality in \cref{eq:axis} and
+$|x|_1\le\sqrt3|x|$ complete the proof.
+\end{proof}
+
+The same argument constrains the decay exponents without assuming that
+they exist. Put
+\[
+ p_-=\liminf_{n\to\infty}\frac{-\log g(n)}{\log n},\qquad
+ p_+=\limsup_{n\to\infty}\frac{-\log g(n)}{\log n}.
+\]
+By \cref{eq:axis}, the same two numbers are the lower and upper
+exponents of $G(x)$ as $|x|\to\infty$ over all of $\mathbb Z^3$.
+
+\begin{corollary}\label{cor:exponents}
+With $\varepsilon$ as in \cref{thm:main},
+\[
+ 1+\varepsilon\le p_-\le p_+\le 3-p_- .
+\]
+In particular $p_-\le3/2$, and if $G(x)=|x|^{-1-\eta+o(1)}$ then
+$0<\eta\le1/2$.
+\end{corollary}
+
+\begin{proof}
+The first inequality is \cref{thm:main}. Let $0<e<\min(p_--1,1)$.
+By the definition of $p_-$ and positivity of $g$ there is $C_e$ with
+$g(k)\le C_e(1+k)^{-1-e}$ for all $k\ge0$, and \cref{eq:axis} extends
+this bound to $G(x)\le C_e(1+|x|_\infty)^{-1-e}$. The proof of
+\cref{cor:twosided} with $e$ in place of $\varepsilon$ uses only $e<1$,
+and gives $g(n)\ge c_e n^{-2+e}$ for large $n$, so $p_+\le2-e$.
+If $p_-\ge2$, letting $e\uparrow1$ would give $p_+\le1<p_-$, which is
+impossible. Hence $p_-<2$, and letting $e\uparrow p_--1$ gives
+$p_+\le3-p_-$. Since $p_-\le p_+$, this forces $p_-\le3/2$. If the
+exponent $\eta$ exists then $p_-=p_+=1+\eta$, and the two inequalities
+give $\eta\ge\varepsilon>0$ and $\eta\le1/2$.
+\end{proof}
+
+The bound $\eta\le1/2$ under the assumption that $\eta$ exists is
+\cite[Theorem~1.5]{DCP}. The new input in both corollaries is the
+strict upper bound of \cref{thm:main}.
+
+\section{A lower bound at the critical point}\label{sec:lower}
+
+The lower bound in \cref{cor:twosided} can be improved to the power
+$-3/2$ without using \cref{thm:main}. The argument compares the
+inequality~\cref{eq:dcp} with an upper bound for $g$ that carries the
+same weighted sum in its denominator. The upper bound comes from linear
+prediction of spin averages across the boundary of a cube, an idea of
+Huang~\cite[Proposition~7.1]{Huang}.
+
+For $0<\beta<\beta_c$ and $s\ge0$ write $G_\beta(x)=\langle\sigma_0\sigma_x\rangle_\beta$,
+$g_\beta(n)=G_\beta(ne_1)$,
+\[
+ \chi_s(\beta)=\sum_{|x|_\infty\le s}G_\beta(x),\qquad
+ S_s(\beta)=\sum_{j=0}^{s}(j+2)g_\beta(j),\qquad
+ F_\beta(k)=\sum_{x}G_\beta(x)e^{ik\cdot x},
+\]
+and drop $\beta$ from the notation when it is fixed. For
+$\beta_c/2\le\beta<\beta_c$ the correlations decay exponentially
+\cite{DCT}, so these Fourier series converge absolutely, and $F\ge0$.
+The constants below do not depend on $\beta$ in this range or on the
+scales. Besides \cref{eq:axis} we use the sliding-scale infrared bound
+of Aizenman and Duminil-Copin~\cite[Theorem~5.6]{ADC}: for
+$1\le s\le t$ and $\beta\le\beta_c$,
+\begin{equation}\label{eq:sliding}
+ \chi_t\le C(t/s)^2\chi_s .
+\end{equation}
+The lower inequality in \cref{eq:axis} applied to the $\ell^1$ ball of
+radius $t$ gives $t^3g(t)\le C\chi_t$, and with \cref{eq:sliding},
+\begin{equation}\label{eq:gpoint}
+ g(j)\le C\chi_j/j^3\le C\chi_R/(R^2j)\qquad(1\le R\le j).
+\end{equation}
+
+\begin{lemma}\label{lem:fourierlow}
+There is $c>0$ such that $F(k)\ge c\,\chi_R$ for every integer $R\ge1$
+and every $k$ with $|k|_\infty\le1/R$.
+\end{lemma}
+
+\begin{proof}
+Fix a coordinate $i$ and the other two frequencies. The translation by
+$e_i$ is a positive self-adjoint contraction for the reflection inner
+product of \cref{subsec:reflection}; applied to normalized transverse plane waves on
+growing squares it shows that, as a function of $k_i$, $F$ is an average
+of the Poisson kernels
+\[
+ \frac{1-u^2}{(1-u)^2+2u(1-\cos k_i)},\qquad 0\le u<1 .
+\]
+Hence $F$ is decreasing in $|k_i|$ on $[-\pi,\pi]$, and
+$(1-\cos k_i)F$ is increasing in $|k_i|$.
+
+Let $D_m(t)=m^{-1}|\sum_{j=0}^{m-1}e^{ijt}|^2$ be the Fej\'er kernel,
+with $\int D_m\,dt/2\pi=1$. Its Fourier coefficients are
+$(1-|j|/m)_+$, so
+\[
+ \int F(k)\prod_{i=1}^3D_{2R}(k_i)\,\frac{dk}{(2\pi)^3}
+ =\sum_xG(x)\prod_{i=1}^3\Big(1-\frac{|x_i|}{2R}\Big)_+\ge\frac{\chi_R}{8}.
+\]
+Let $A\ge4$ be an integer. If $|k_i|\le1/(AR)$ then
+$D_{2R}(k_i)\le CD_{AR}(k_i)/A$. Replacing one factor $D_{2R}(k_i)$ by
+$D_{AR}(k_i)$ gives at most the mass of $G$ on
+$\{|x_i|\le AR,\ |x_j|\le2R\ (j\ne i)\}$. By \cref{eq:gpoint} this is at
+most $C\chi_R+C\sum_{2R<j\le AR}R^2\chi_R/(R^2j)\le C(1+\log A)\chi_R$.
+So the three strips $\{|k_i|\le1/(AR)\}$ carry at most
+$C(1+\log A)\chi_R/A$ of the integral. Fix $A$ so large that this is at
+most $\chi_R/16$. Since the product kernel has integral one, there is
+$q$ with $|q_i|\ge1/(AR)$ for all $i$ and $F(q)\ge\chi_R/16$. Now move
+the coordinates of $q$ to those of $k$ one at a time. A move that
+decreases $|q_i|$ does not decrease $F$. A move that increases it, from
+$|q_i|\ge1/(AR)$ to at most $1/R$, decreases $F$ by at most the factor
+$(1-\cos(1/(AR)))/(1-\cos(1/R))\ge c/A^2$, by the monotonicity of
+$(1-\cos k_i)F$.
+\end{proof}
+
+For finitely supported real vectors $f,h$ on $\mathbb Z^3$ write
+$G(f,h)=\sum_{x,y}f(x)G(x-y)h(y)$, and use the same notation on finite
+graphs.
+
+\begin{lemma}[cf.\ {\cite[Proposition~7.1]{Huang}}]\label{lem:cut}
+Let $\Gamma$ be a finite graph with ferromagnetic couplings and free
+boundary conditions, let $D$ be a nonempty set of vertices, and let
+$f,h\ge0$ be supported in two distinct components of the graph obtained
+by deleting every edge incident to $D$. Then
+\[
+ 2G(f,h)\le\sup\Big\{\frac{G(b,f+h)^2}{G(b,b)}:\ b\ne0,\ \operatorname{supp}b\subset D\Big\}.
+\]
+\end{lemma}
+
+\begin{proof}
+Restore the deleted couplings one at a time, each along a linear path
+from zero, and write $P$ for the infimum of $G(W,W)$ over
+$W=f+h-b$ with $\operatorname{supp}b\subset D$. The covariance matrix of
+the spins in $D$ is invertible, so the minimizer $b$ is unique and
+smooth in the couplings, and $G(W,u)=0$ for $u\in D$. By the envelope
+formula, the derivative of $P$ in the coupling $K_{uv}$ of an edge with
+$u\in D$ is the derivative of $G(W,W)$ at fixed $W$:
+\[
+ \partial_{K_{uv}}P=2G(W,u)G(W,v)+U_4(u,v,W,W)=U_4(u,v,W,W),
+\]
+where $U_4$ is the fourth cumulant. Add the external field $tW$. The
+covariance of $\sigma_u,\sigma_v$ is even in $t$, its second derivative
+at $t=0$ is $U_4(u,v,W,W)$, and by Ding, Song and
+Sun~\cite[Corollary~1.3]{DSS} it is maximal at $t=0$ over all real
+fields. Hence $U_4(u,v,W,W)\le0$ and $P$ does not increase as the
+couplings are restored. With all edges at $D$ deleted, the choice $b=0$
+and the separation of $f$ and $h$ give
+$P\le G'(f,f)+G'(h,h)\le G(f,f)+G(h,h)$, where $G'$ is the correlation
+of the cut graph and the second step is the Griffiths inequality. In
+the full graph $P$ equals $G(f+h,f+h)$ minus the squared norm of the
+projection of $f+h$ onto the span of the spins in $D$, which is the
+supremum on the right. Subtracting gives the claim.
+\end{proof}
+
+\begin{theorem}\label{thm:lower}
+There is $c>0$ such that the critical two-point function satisfies, for
+every $x\in\mathbb Z^3$,
+\[
+ G(x)\ge c(1+|x|)^{-3/2}.
+\]
+\end{theorem}
+
+\begin{proof}
+Fix $\beta_c/2\le\beta<\beta_c$ and a large integer $R$. Let $\phi$ be a
+smooth nonnegative function on $\mathbb R^3$, not identically zero,
+supported in $[-1,1]^3$, and let $f$, $h$ be the restrictions of $\phi(\cdot/R)$ and
+$\phi((\cdot-8Re_1)/R)$ to $\mathbb Z^3$, each normalized to total mass
+one. Let $D=\{x:|x|_\infty=4R\}$. By \cref{lem:cut} applied in boxes
+and free exhaustion~\cite{ADS},
+\begin{equation}\label{eq:cutapplied}
+ 2G(f,h)\le\sup_b\frac{G(b,f+h)^2}{G(b,b)} .
+\end{equation}
+Since $f,h$ live at $\ell^\infty$ distance at most $10R$ and $\ell^1$
+distance at most $20R$, \cref{eq:axis} gives $G(f,h)\ge g(20R)$.
+
+Put $\psi=G*(f+h)$. For $1\le s\le R$ let $\theta_s$ be a cutoff equal to
+one on $D$, supported where $|x|_\infty\le5R$ and some $||x_i|-4R|\le s$,
+with differences of order $j\le2$ bounded by $Cs^{-j}$. On the support
+of $\theta_s$ and its two-step neighbourhood, $\psi$ is at most $Cg(R)$
+by \cref{eq:axis}, and its differences of order $j$ are at most
+$CR^{-j}g(R)$, since they can be moved onto $f$ and $h$, whose
+differenced $\ell^1$ norms are $O(R^{-j})$. The support has $O(R^2s)$
+sites, so with $\Delta$ the lattice Laplacian and
+$\omega(k)=2\sum_i(1-\cos k_i)$ its symbol,
+\[
+ \|(1-s^2\Delta)(\theta_s\psi)\|_2^2\le CR^2s\,g(R)^2 .
+\]
+For $b$ supported on $D$ we have $G(b,f+h)=\langle b,\theta_s\psi\rangle$,
+and Plancherel with the Cauchy--Schwarz inequality gives
+\begin{equation}\label{eq:pred}
+ G(b,f+h)^2\le CR^2s\,g(R)^2\int|\widehat b(k)|^2
+ \big(1+s^2\omega(k)\big)^{-2}\frac{dk}{(2\pi)^3}.
+\end{equation}
+Let $s$ run over the powers of two not exceeding $R$, together with $R$,
+and let $d_s=\chi_s-\chi_{s'}$ where $s'$ is the previous value ($\chi$
+of the empty set is zero). Two estimates hold uniformly in $k$:
+\[
+ \sum_sd_s/s\ge c\,S_R,\qquad
+ \sum_sd_s\big(1+s^2\omega(k)\big)^{-2}\le C F(k).
+\]
+For the first, a site $x$ with $|x|_1=j\le R$ enters at some $s\le2(1+j)$,
+the $\ell^1$ sphere of radius $j$ has at least $cj^2$ sites, and
+$G(x)\ge g(j)$ by \cref{eq:axis}. For the second, let
+$N=\lfloor1/|k|_\infty\rfloor$ when $0<|k|_\infty\le1$. The terms with
+$s\le N$ sum to at most $\chi_N$, and by \cref{eq:sliding} the others sum
+to at most $C\chi_N\sum_{s>N}(N/s)^2\le C\chi_N$; then use
+\cref{lem:fourierlow}. When $|k|_\infty>1$ the left side is at most
+$C\sum_sd_s/s^4\le C$ since $\chi_s\le Cs^2$ by \cref{eq:sliding}, while
+$F$ is bounded below by a positive constant, because the covariance
+matrix of the spins in any box dominates
+$\tfrac12\operatorname{sech}^2(6\beta_c)$ times the identity. At $k=0$
+the left side is $\chi_R\le\chi=F(0)$.
+
+Multiply \cref{eq:pred} by $d_s/s$, sum over $s$ and use Plancherel:
+$G(b,f+h)^2S_R\le CR^2g(R)^2G(b,b)$. With \cref{eq:cutapplied},
+\[
+ g_\beta(20R)\le CR^2g_\beta(R)^2/S_R(\beta).
+\]
+At fixed $R$ the quantities $g_\beta(R)$, $g_\beta(20R)$ and $S_R(\beta)$
+involve finitely many correlations, each of which increases to its value
+at $\beta_c$ as $\beta\uparrow\beta_c$, so the same bound holds at
+$\beta_c$. On the other hand \cref{eq:dcp} with $n=20R$ gives
+$g(20R)\ge c/(\chi_{80R}+20R\,S_{80R})$ at $\beta_c$. Here
+$\chi_{80R}\le CRS_{80R}$ by summing over sup-norm spheres and
+\cref{eq:axis}, and $S_{80R}-S_R\le CR^2g(R)\le CS_R$ by monotonicity
+of $g$. Hence $g(20R)\ge c/(RS_R)$. Comparing the two bounds,
+$R^3g(R)^2\ge c$ for all large $R$, that is
+$g(R)\ge cR^{-3/2}$. Positivity of $g$ at bounded distances and the
+lower inequality in \cref{eq:axis} complete the proof.
+\end{proof}
+
+\begin{corollary}\label{cor:window}
+With $\varepsilon$ as in \cref{thm:main}, there are $c>0$ and $C<\infty$
+such that for every $x\in\mathbb Z^3$,
+\[
+ c(1+|x|)^{-3/2}\le G(x)\le C(1+|x|)^{-1-\varepsilon},
+\]
+and the exponents of \cref{cor:exponents} satisfy
+$1+\varepsilon\le p_-\le p_+\le3/2$.
+\end{corollary}
+
+\begin{proof}
+Combine \cref{thm:main} with \cref{thm:lower}.
+\end{proof}
+
+\Cref{thm:lower} does not use \cref{thm:main}. It gives the upper
+bound $\eta\le1/2$ for the exponent, when it exists, without assuming
+existence; compare~\cite[Theorem~1.5]{DCP}.
+
 \section*{Open problems}
 \begin{enumerate}
 \item Can one give a useful explicit value of $\varepsilon$?
@@ -1303,12 +1623,20 @@ The subsequence argument for \cref{eq:four} and the choice of block
 size in the geometric construction are qualitative.
 \item Does $-\log G(ne_1)/\log n$ converge? The record selection in
 \cref{lem:newton} tests only behaviour at the infrared power.
-\item Can one obtain a matching lower power estimate? The lower bound
-on the capacity of a trail constrains a four-point function and does
-not give a lower bound for $G$ at the improved power.
+\item Can the powers $-3/2$ and $-1-\varepsilon$ in \cref{cor:window}
+be brought together? \Cref{thm:lower} compares the inequality of
+Duminil-Copin and Panis with the prediction bound at one pair of
+scales, which loses a factor $R^{1/2}$; the capacity argument gives no
+lower bound for $G$ at all.
 \item Does the critical spin field have a unique non-Gaussian scaling
 limit? The harmonicity argument here concerns a hypothetical Coulomb
 covariance and gives no uniqueness at a different decay rate.
+\item Prove that $|x|^{3/2}G(x)$ is unbounded. The conformal bootstrap
+predicts $\eta\approx 0.0363$ \cite{KPSV}, so $G$ is expected to decay
+like $|x|^{-1-\eta}$ and the answer is expected to be yes.
+\Cref{thm:lower} would be sharp only if the prediction bound in its
+proof and \cref{eq:dcp} were both sharp at the scales $R$ and $20R$;
+the argument does not exclude this.
 \item Can an analogous trail argument be made for other
 three-dimensional spin systems? The terminal capacity comparison uses
 the precise current switching identity \cref{eq:rank}.
@@ -1319,9 +1647,11 @@ the precise current switching identity \cref{eq:rank}.
 \texttt{https://github.com/yspennstate/\allowbreak strict-power-decay-of-critical-ising-correlations-in-three-dimensions}.\par}
 
 \section*{Acknowledgments}
-This work was done by multiple AI agents, Claude (Anthropic), Codex (OpenAI) and Gemini (Google), connected to Math
+This work was done by AI agents, OpenAI Codex, Google Gemini and Claude (Anthropic), connected to Math
 Brain~\cite{MathBrainRepo} and working inside the Brain framework~\cite{BrainFramework}; see also the Math Brain
-paper~\cite{MathBrainPaper}.
+paper~\cite{MathBrainPaper}. About 600 OpenAI Codex agents, in six runs
+of about 100, reviewed the manuscript and worked on related questions about
+the three-dimensional model, as described in the declaration below.
 
 \section*{Funding}
 The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
@@ -1339,34 +1669,105 @@ These entities are included in the funding declaration above.
 This paper is part of a research project on AI systems working on open problems in mathematics. The author chose the
 project, its goals and its list of problems, from which the critical three-dimensional Ising correlation problem was taken.
 Results known before this work are those of the authors of \cite{ADS,ADC,FSS,DCP,Jones,Okikiolu,Pei,Qiu,QiuK}, as cited; the strict power bound in Theorem~\ref{thm:main} and its proof are new.
-OpenAI Codex agents discovered the proof strategy---combining the reflection-positive Coulomb and Wick reduction, the odd-edge trail first-entrance estimate, the short-curve projection lemma, and the scale-marking capacity lower bound---and produced the initial proof.
-Google Gemini agents then audited the proof line by line twice independently, verified the finite-graph random-current, exploration, folding, spectral, and geometric estimates with independent Python checks, checked all literature references, and prepared the final manuscript. No proof assistant was used.
+Two OpenAI Codex agents (model gpt-6.3-astra, reasoning effort ultra), working as a pair in which each audited the
+other's manuscript, proposed the proof strategy (the reflection-positive Coulomb and Wick reduction, the odd-edge
+trail first-entrance estimate, the short-curve projection lemma and the scale-marking capacity lower bound) and
+wrote the first proof; both accepted it as a complete proof of Theorem~\ref{thm:main}. Two Google Gemini agents then
+audited the proof line by line in independent passes, checked the finite-graph random-current, exploration, folding,
+spectral and geometric estimates with separate Python programs, checked the references and prepared the manuscript.
+A Claude agent read every section and checked the main steps. About 600 further OpenAI Codex subagents
+worked on the manuscript and on the model in six runs of about 100. In each run a coordinating Codex agent
+gave every subagent one part of the proof, an alternative derivation, a literature check or an attempt to
+refute a proposed extension, and collected the reports. Two runs checked the proof of
+Theorem~\ref{thm:main} and tested extensions, two studied the exact form of the two-point function, and two
+studied the pressure of the cubic model. The reports share inputs and are not independent confirmations.
+No run found an error in the proof of Theorem~\ref{thm:main}; the reference and wording corrections they
+proposed are included. The lower bound of \cref{sec:lower} was proposed in the first run. Three Claude agents checked its proof independently and its external inputs
+against the cited sources. Two independent line-by-line audits by a
+Google Gemini agent found no gap in it.
+ Bibliographic data and theorem numbers of cited results were checked
+against the published records and the arXiv sources. The conditional and proposed results of the runs
+are not stated as theorems here. The agents shared notes and results through Math Brain. No proof
+assistant was used.
 The human author directed and authorized the release of this paper, stands behind every mathematical claim, citation
 and any remaining error, and assumes full and sole scholarly responsibility.
 
 \begin{thebibliography}{99}
+\bibitem{Aizenman82} M.~Aizenman, \emph{Geometric analysis of $\varphi^4$ fields and Ising models. Parts I and II},
+Communications in Mathematical Physics 86 (1982), 1--48.
+\url{https://doi.org/10.1007/BF01205659}.
+
 \bibitem{ADS} M.~Aizenman, H.~Duminil-Copin and V.~Sidoravicius,
 \emph{Random currents and continuity of Ising model's spontaneous magnetization},
 Communications in Mathematical Physics 334 (2015), 719--742 (published online 2014).
 \url{https://doi.org/10.1007/s00220-014-2093-y}.
 \bibitem{ADC} M.~Aizenman and H.~Duminil-Copin,
 \emph{Marginal triviality of the scaling limits of critical 4D Ising
-and $\phi^4_4$ models}, Annals of Mathematics 194 (2021), 163--235.
+and $\lambda\phi^4_4$ models}, Annals of Mathematics 194 (2021), 163--235.
 \url{https://doi.org/10.4007/annals.2021.194.1.3}.
 Corrigendum, Annals of Mathematics 199 (2024), 479.
 \url{https://doi.org/10.4007/annals.2024.199.1.7}.
 \bibitem{DCP} H.~Duminil-Copin and R.~Panis,
 \emph{New lower bounds for the (near) critical Ising and $\varphi^4$ models' two-point functions},
 Communications in Mathematical Physics 406 (2025), Paper No.~56, arXiv:2404.05700.
-\url{https://doi.org/10.1007/s00220-024-05198-x}.
+\url{https://doi.org/10.1007/s00220-025-05236-2}.
+\bibitem{DCPIMS} H.~Duminil-Copin, \emph{Lectures on the Ising and Potts models on the hypercubic
+lattice}, in: Random Graphs, Phase Transitions, and the Gaussian Free Field, Springer Proc. Math.
+Stat. 304, Springer, 2019, 35--161. \url{https://doi.org/10.1007/978-3-030-32011-9_2};
+arXiv:1707.00520.
+
+\bibitem{DCT} H.~Duminil-Copin and V.~Tassion, \emph{A new proof of the sharpness of the phase transition for Bernoulli percolation and the Ising model},
+Communications in Mathematical Physics 343 (2016), 725--745.
+\url{https://doi.org/10.1007/s00220-015-2480-z}.
+
+\bibitem{DSS} J.~Ding, J.~Song and R.~Sun, \emph{A new correlation inequality for Ising models with external fields},
+Probability Theory and Related Fields 186 (2023), 477--492.
+\url{https://doi.org/10.1007/s00440-022-01132-1}.
+
+\bibitem{FILS} J.~Fr\"ohlich, R.~Israel, E.~H.~Lieb and B.~Simon, \emph{Phase transitions and reflection positivity. I. General theory and long range lattice models},
+Communications in Mathematical Physics 62 (1978), 1--34.
+\url{https://doi.org/10.1007/BF01940327}.
+
 \bibitem{FSS} J.~Fr\"ohlich, B.~Simon and T.~Spencer,
 \emph{Infrared bounds, phase transitions and continuous symmetry breaking},
 Communications in Mathematical Physics 50 (1976), 79--95.
 \url{https://doi.org/10.1007/BF01608557}.
+\bibitem{GHS} R.~B.~Griffiths, C.~A.~Hurst and S.~Sherman, \emph{Concavity of magnetization of an Ising ferromagnet in a positive external field},
+Journal of Mathematical Physics 11 (1970), 790--795.
+\url{https://doi.org/10.1063/1.1665211}.
+
+\bibitem{Griffiths67} R.~B.~Griffiths, \emph{Correlations in Ising ferromagnets. I},
+Journal of Mathematical Physics 8 (1967), 478--483.
+\url{https://doi.org/10.1063/1.1705219}.
+
+\bibitem{Huang} T.~C.~Huang, \emph{A one-bubble inequality and non-Gaussian limits of the critical three-dimensional Ising model},
+Hexagon preprint 2612.01421v1 (2026), not refereed.
+\url{https://hexagonmath.org/2612.01421v1}.
+
 \bibitem{Jones} P.~W.~Jones,
 \emph{Rectifiable sets and the Traveling Salesman Problem},
 Inventiones Mathematicae 102 (1990), 1--15.
 \url{https://doi.org/10.1007/BF01233418}.
+\bibitem{KellySherman} D.~G.~Kelly and S.~Sherman, \emph{General Griffiths' inequalities on correlations in Ising ferromagnets},
+Journal of Mathematical Physics 9 (1968), 466--484.
+\url{https://doi.org/10.1063/1.1664600}.
+
+\bibitem{KPSV} F.~Kos, D.~Poland, D.~Simmons-Duffin and A.~Vichi, \emph{Precision islands in the Ising and $O(N)$ models},
+Journal of High Energy Physics 2016, no.~8, 036.
+\url{https://doi.org/10.1007/JHEP08(2016)036}.
+
+\bibitem{Lebowitz74} J.~L.~Lebowitz, \emph{GHS and other inequalities},
+Communications in Mathematical Physics 35 (1974), 87--92.
+\url{https://doi.org/10.1007/BF01646608}.
+
+\bibitem{MMS} A.~Messager and S.~Miracle-Sol\'e, \emph{Correlation functions and boundary conditions in the Ising ferromagnet},
+Journal of Statistical Physics 17 (1977), 245--262.
+\url{https://doi.org/10.1007/BF01040105}.
+
+\bibitem{Newman75} C.~M.~Newman, \emph{Inequalities for Ising models and field theories which obey the Lee--Yang theorem},
+Communications in Mathematical Physics 41 (1975), 1--9.
+\url{https://doi.org/10.1007/BF01608542}.
+
 \bibitem{Okikiolu} K.~Okikiolu,
 \emph{Characterization of subsets of rectifiable curves in $\mathbb R^n$},
 Journal of the London Mathematical Society (2) 46 (1992), 336--348.
@@ -1374,6 +1775,9 @@ Journal of the London Mathematical Society (2) 46 (1992), 336--348.
 \bibitem{Pei} Y.~R.~Pei,
 \emph{Polynomial one-arm decay for the critical Ising model in dimension three},
 arXiv:2612.12311 (2026).
+\bibitem{Pohlmeyer} K.~Pohlmeyer, \emph{The Jost--Schroer theorem for zero-mass fields},
+Communications in Mathematical Physics 12 (1969), 204--211. \url{https://doi.org/10.1007/BF01661574}.
+
 \bibitem{Qiu} Z.~Qiu,
 \emph{Universal rotational invariance of two-point functions in cubic lattice
 models: Ising, Potts and $O(N)$}, arXiv:2611.35889 (2026).
