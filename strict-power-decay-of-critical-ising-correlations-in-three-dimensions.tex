@@ -1,0 +1,1393 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\IfFileExists{cleveref.sty}{\usepackage[capitalise,nameinlink]{cleveref}}{
+  \def\refkindprop{Proposition}
+  \def\refkindlem{Lemma}
+  \def\refkindthm{Theorem}
+  \def\refkindeq{Equation}
+  \def\refwithkind##1:##2\endrefkind{\csname refkind##1\endcsname~\ref{##1:##2}}
+  \def\cref##1{\refwithkind##1\endrefkind}
+}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\title{Strict power decay of critical Ising correlations in three dimensions}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer
+Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Research done in partnership with Axia
+(BRAG Research Partnership).}}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove that the zero-field nearest-neighbour Ising two-point
+function on $\mathbb Z^3$ at criticality satisfies
+$G(x)\le C(1+|x|)^{-1-\varepsilon}$ for some $\varepsilon>0$.
+If the bound fails, reflection positivity gives scales with a Coulomb
+two-point limit and Wick four-point limits. On these scales the normalized
+capacity of a source trail must vanish in expectation. We obtain a
+positive lower bound by predicting the location of the trail in flat
+regions and estimating the capacity remaining at each successive scale.
+\end{abstract}
+
+\noindent\textit{2020 Mathematics Subject Classification.} 82B20, 82B27, 60K35.
+
+\noindent\textit{Keywords.} Ising model, critical exponent, random currents, reflection positivity, capacity.
+
+\section{Introduction}
+
+At the critical point of the three-dimensional Ising model, the infrared
+bound gives a two-point function of order at most the reciprocal distance.
+We prove a strict improvement of the power. The statement does not
+presuppose the existence of a critical exponent.
+
+Aizenman, Duminil-Copin and Sidoravicius~\cite{ADS} established continuity
+of the spontaneous magnetization at criticality in dimension three.
+Aizenman and Duminil-Copin~\cite{ADC} studied marginal triviality in
+dimension four. These results leave open how to improve the power in the
+three-dimensional infrared bound, given in \cref{eq:ir} below.
+Our main idea is to estimate the capacity of the part of a current
+trail that follows a predicted line for most of its first several
+scales. We do this simultaneously for all stopping depths. This makes it
+possible to control the loss of capacity from stretches of the trail
+that are nearly straight at intermediate scales.
+
+Consider the ferromagnetic Ising model on $\mathbb Z^3$ with interaction
+$\beta\sigma_x\sigma_y$ in the exponent for each unordered nearest-neighbour
+pair, spins in $\{-1,1\}$ and zero external field. Write $\beta_c$ for
+the threshold of positive plus magnetization and $\langle\cdot\rangle$
+for the infinite-volume free state at $\beta_c$. Let $e_i$ denote the
+coordinate vectors and put
+\[
+ G(x)=\langle\sigma_0\sigma_x\rangle,\qquad g(n)=G(n e_1),\qquad
+ \chi_s=\sum_{|x|_\infty\le s}G(x).
+\]
+
+\begin{theorem}\label{thm:main}
+There exist $\varepsilon>0$ and $C<\infty$ such that for every
+$x\in\mathbb Z^3$,
+\[
+   G(x)\le C(1+|x|)^{-1-\varepsilon}.
+\]
+\end{theorem}
+
+In particular, if $G(x)=|x|^{-1-\eta+o(1)}$, then $\eta>0$.
+Related work concerns polynomial one-arm decay~\cite{Pei}, rotational
+invariance~\cite{Qiu}, bounds on the critical coupling~\cite{QiuK}
+and a proposed value of the correlation-length exponent~\cite{Liivand}.
+We use no numerical value for the critical point or any exponent and
+assume no scaling relations. We give proofs of the Ising estimates
+used here, including the infrared argument of Fr\"ohlich, Simon and
+Spencer~\cite{FSS} and a folded-current comparison in the spirit of
+Duminil-Copin and Panis~\cite{DCP}.
+
+\subsection{Plan of the proof}
+
+If the conclusion fails, we select scales $R$ at which $G$,
+normalized by $a=g(R)$, tends to the Newton kernel $1/|x|$ after
+rescaling space. We first find scales with a slowly varying axial
+spectral amplitude. Reflection positivity along the axes and diagonals
+then determines the full limiting Fourier transform. Harmonicity of
+the two-point limit and analytic continuation in gaps between spins
+force the fourth cumulant to vanish at generic macroscopic separations.
+
+For a finite vertex set $E$, define
+\begin{equation}\label{eq:cap}
+ \operatorname{cap}(E)=
+ \left(\min_{\nu}\sum_{x,y\in E}\nu_xG(x-y)\nu_y\right)^{-1},
+ \qquad \operatorname{cap}(\varnothing)=0,
+\end{equation}
+where the minimum for nonempty $E$ is over probability masses on $E$.
+For two separated sources let $\Gamma$ be a trail of odd edges between
+them in one random current. We work in a macroscopic shell $U$ around
+one of the sources. Vanishing of the fourth cumulant gives
+$a\,\mathbb E\operatorname{cap}(\Gamma\cap U)\to0$ by comparison
+with an independent pair of currents.
+
+In the other direction, we follow the trail up to first entrances of
+balls. A change of endpoint bounds a conditional sum over possible
+continuations. When the trail is near a line, its first entrances
+to two concentric balls predict a narrow tube containing the next
+visited cubes. A second moment estimate controls the cost of this tube.
+At the last depth of any such sequence of predictions, the same
+conditional sum controls the expected capacity of the actual trail
+in the cube. Finally we distribute mass along a tree of balls on the
+trace. Large branching reduces the mass of a descendant, while small
+branching allows us to choose many children with few deviations from
+lines. Marking a maximum of the rescaled mass along each branch gives
+the opposite bound $\liminf a\,\mathbb E\operatorname{cap}(\Gamma\cap U)>0$.
+
+\section{Finite-volume inequalities}
+
+We include the background estimates to specify all limit and regularity inputs.
+Constants denoted by $C$ may change. The symbol $|\cdot|$ is Euclidean norm
+unless a subscript specifies otherwise.
+
+\subsection{Currents and boundary conditions}
+
+For a finite graph with interaction $\sum_{e=uv} J_e\sigma_u\sigma_v$ in the
+exponent and $J_e\ge0$, expansion of the exponential and summation over
+spins gives
+\[
+ \langle\sigma_A\rangle=Z_A/Z_\varnothing,\qquad
+ Z_A=\sum_{\partial n=A}\prod_e J_e^{n_e}/n_e!.
+\]
+Here $\sigma_A$ is a product over a list, repetitions cancel modulo two,
+$n_e$ are nonnegative integers and $\partial n$ lists its odd-degree vertices.
+In a product of two sums fix total counts and label the edge copies.
+The product of factorial weights is accounted for by using the weight of
+the total and counting colourings into two currents. On common edges a
+path chosen from the total can have its colours switched, toggling both
+parities at its endpoints. This preserves the total and is involutive.
+
+All monomial expectations are nonnegative. They increase with couplings
+because the derivative in $J_{uv}$ equals
+$\langle\sigma_A\sigma_u\sigma_v\rangle-
+\langle\sigma_A\rangle\langle\sigma_u\sigma_v\rangle\ge0$.
+In the product on the right the second current connects $u,v$, so switching
+embeds these colourings into the first term paired with an empty source
+list. This gives free limits along exhaustions, invariant under lattice
+isometries. Pairing the first source of an even list to some other source
+in its component, switching it out to a second current initially sourceless,
+and dropping the connection requirement gives by induction
+\begin{equation}\label{eq:wick}
+ 0\le\langle\sigma_A\rangle\le
+ \sum_{\pi}\prod_{\{i,j\}\in\pi}\langle\sigma_{x_i}\sigma_{x_j}\rangle .
+\end{equation}
+The sum runs over pairings of list indices. Equal sites may first be paired
+at cost one. In boxes use $J_e=\beta$ on nearest-neighbour edges. For plus boundary
+conditions attach exterior bonds to one extra vertex, the ghost, fixed to
+plus. By spin symmetry the magnetization is the correlation with the
+unfixed ghost. Increasing boundary spins increases the spin law in stochastic
+order. Indeed the conditional probability of plus is increasing in the
+neighbouring spins, so single-site updates with common uniforms preserve
+order and converge on a finite box by irreducibility and aperiodicity.
+Consequently the plus magnetization at the origin decreases along growing
+boxes to a limit $m^+(\beta)$, the same at each fixed translate by exhaustion.
+It increases with $\beta$ by the ghost comparison. Define $\beta_c$ as the
+infimum for positive $m^+$. For $\beta<\beta_c$ free and periodic limits
+agree on finite sets. Conditioning outside a fixed box, both are squeezed by
+plus and minus boundaries, whose ordered coupling disagrees on any fixed
+finite set with probability at most the sum of its plus magnetizations.
+This tends to zero as the box grows. Free correlations at $\beta_c$ are the
+limits from below, by interchanging the suprema over finite boxes and
+$\beta<\beta_c$ and using finite-volume continuity.
+
+In particular $\beta_c>0$. Indeed the mean difference for a plus
+and a minus boundary at a site under the ordered coupling is at most
+$\tanh\beta$ times the sum of the corresponding mean differences at
+its neighbours. This follows by conditioning at that site, changing
+the differing neighbours one at a time and using
+$\tanh(h+\beta)-\tanh(h-\beta)\le2\tanh\beta$.
+Iterating up to the boundary distance gives zero limiting difference
+if $6\tanh\beta<1$.
+
+\subsection{Reflection estimates}
+
+Use normals $d$ among the signed coordinate vectors and their pairwise
+sums on distinct axes. Reflection $\theta$ in $x\cdot d=k$ for an integer
+$k$ preserves the lattice. For a coordinate normal allow also half-integer
+$k$. Reflection positivity means $\mathbb E[\overline{(\theta F)}F]\ge0$
+for functions supported on one closed side. In a symmetric box with a
+site plane, condition on the spins there. The open sides are independent
+mirrors since no edge jumps the plane. For a bond plane, expansion of
+the crossing factors $\cosh\beta(1+\sigma_x\sigma_{\theta x}\tanh\beta)$
+gives a sum of squares with nonnegative weights. Symmetric exhaustions
+give the assertion for free limits.
+
+For $x,y$ on the same side,
+$G(x-y)\ge G(x-\theta y)$. Twice the difference is the mean product of
+the two differences of mirrored spins. Condition on which mirrored pairs
+agree. With half-sums and half-differences as variables, paired bonds
+couple only like variables with coupling $2\beta$, spins on the plane
+couple only to sums, and crossing mirror bonds have fixed energy. Thus
+the differences on disagreeing pairs, divided by two, form a free
+ferromagnet. Positivity proves the comparison. Coordinate reflections
+give monotonicity in each absolute coordinate. Reflecting $(a,b)$ to
+$(a+b,0)$ in $x_1-x_2=a$ for $a,b\ge0$ and repeating gives
+\begin{equation}\label{eq:axis}
+ g(|x|_1)\le G(x)\le g(|x|_\infty).
+\end{equation}
+
+On the half-space $x\cdot d\ge0$ use the inner product
+$\mathbb E[\overline{(\theta F)}H]$ at $k=0$, quotient by zero norm and
+complete. Translation $T$ by $d$ into this half-space is symmetric by
+invariance and positive by reflection at $k=|d|^2/2$.
+It is contractive since
+$\|T^j F\|^2\le\|T^{j-1}F\|\|T^{j+1}F\|$ for $j\ge1$ and these norms
+are bounded by $\|F\|_\infty$. A zero norm propagates and a strict
+increase would force unbounded growth. In particular $g(n)$ is a
+moment of a positive measure on $[0,1]$ by the spectral theorem,
+hence decreasing, convex and log convex. Path restriction gives positivity.
+
+\subsection{Infrared estimate}
+
+On an even torus of side $D\ge4$ let $Z(h)$ be the spin sum with weight
+\[
+ \exp\left\{-\frac\beta2\sum_{uv}
+ ((\sigma_u-h_u)-(\sigma_v-h_v))^2\right\},
+\]
+over unordered edges. For $\beta>0$ a maximum exists modulo constants
+since unbounded oscillation forces unbounded maximal edge difference.
+For parallel opposite bond cuts the crossing kernel
+$\exp(-\beta(u-v)^2/2)$ is positive definite by expansion of
+$\exp(\beta uv)$ after removing the Gaussian factors. The product
+kernel over crossing bonds is positive definite, so Cauchy--Schwarz
+gives $Z(h)^2\le Z(h_1)Z(h_2)$ with the two restrictions mirrored
+across the cuts. Among maximizers choose one with fewest unequal
+neighbouring field values. Cutting across an unequal pair would give
+two maximizers with strictly smaller average count, since internal
+bonds are duplicated and crossing differences disappear. Hence the
+constant field maximizes. Differentiation twice at zero along $h$ gives
+\[
+ \mathbb E\left(\sum_x\sigma_x(-\Delta h)_x\right)^2
+ \le \beta^{-1}(h,-\Delta h),
+\]
+where $-\Delta$ is the graph Laplacian. The covariance eigenvalues at
+nonzero frequencies $p\in[-\pi,\pi)^3$ are therefore at most
+$[2\beta\sum_i(1-\cos p_i)]^{-1}\le C/(\beta |p|^2)$.
+A cube average on side $r\le D$ has variance excluding the constant
+mode at most $C/(\beta r)$. For $0<|p|\le1/r$ sum the last bound
+divided by $D^3$, using $O(j^2)$ sites in frequency shell
+$|Dp/(2\pi)|_\infty=j$. At higher frequencies use the bound
+$Cr^2/\beta$ and Parseval with squared weight norm $r^{-3}$.
+
+For $\beta<\beta_c$ the constant contribution is the second moment of
+the whole torus average. Jensen's inequality over translates bounds it
+by that of any fixed smaller cube average. After $D\to\infty$ the latter
+tends to zero with cube size, since $G_\beta(x)\to0$ by conditioning
+outside a box about zero excluding $x$ and using the plus bound.
+Taking $r=1$ thus gives $1\le C/\beta$ throughout $\beta<\beta_c$ and
+proves finiteness. Taking $\beta\uparrow\beta_c$ after the torus limit,
+the cube estimate and \cref{eq:axis} imply
+\begin{equation}\label{eq:ir}
+ g(r)\le C/(1+r),
+\end{equation}
+since all pairs in a cube of side $r$ have correlation at least $g(3r)$.
+
+\section{Susceptibility on nested scales}
+
+We use Fourier inversion with normalized measure $dk/(2\pi)^3$ on the
+torus $[-\pi,\pi]^3$. Write $F$ for the Fourier transform of $G$ with
+negative sign in the exponent. We first justify the use of pointwise
+values away from zero.
+
+\begin{lemma}\label{lem:patch}
+The transform $F$ is an integrable density, smooth off zero and
+bounded below there by a strictly positive constant. For a smooth
+dyadic partition in physical space the piece $F_s$ at radius $s\ge1$
+satisfies, for any multi-index $\alpha$ and positive integer $b$,
+\begin{equation}\label{eq:patch}
+ |\partial^\alpha F_s(k)|
+ \le C_{\alpha,b}\,s^{3+|\alpha|}g(\lfloor c s\rfloor)
+                  (1+s|k|)^{-b}
+\end{equation}
+with a fixed $c>0$. A bounded piece at the origin is included at $s=1$.
+\end{lemma}
+\begin{proof}
+Take differences of successive dilates of a smooth cutoff equal to one
+near zero. Split each rescaled annulus by a fixed smooth partition into
+patches. On each there is a lattice basis of three permitted normals
+$d$ with $z\cdot d\ge c_1 s$ on the patch. Choose a signed axis of
+maximal positive projection and add, one at a time, either sign of each
+remaining axis to preserve positivity. Each basis has determinant
+$\pm1$.
+
+For a given direction use $n=\lfloor z\cdot d/|d|^2\rfloor$ and
+represent $G(z)$ by the inner product of the spin at zero with
+$T^n$ applied to the spin at $z-nd$. Moving $\lfloor n/4\rfloor$
+powers to each end makes both squared norms at most
+$g(\lfloor c s\rfloor)$ by \cref{eq:axis}, since the reflected
+separations are at least a fixed multiple of $s$. A forward difference
+of order $b$ along $d$ inserts $(T-I)^b$. The spectral bound
+$\sup_{0\le u\le1}u^j(1-u)^b\le C_b(j+1)^{-b}$ proves a difference
+bound $C_b s^{-b}g(\lfloor c s\rfloor)$. For each fixed order it
+also holds within that many steps of the patch, increasing the constant
+on bounded scales. Apply the product difference rule to the cutoff and
+the monomial $z^\alpha$ from the Fourier derivative. For at least one
+basis direction $|1-\exp(i k\cdot d)|\ge c_2|k|$ by unimodularity,
+compactness and the finite choice of bases. Summation by parts and the
+direct absolute sum give \cref{eq:patch}.
+
+By \cref{eq:ir} the estimates for $\alpha=0$ sum to $C|k|^{-2}$.
+The sum is integrable and inversion gives $G$. Higher derivatives
+converge locally uniformly off zero. In finite free boxes, conditional
+on one parity sublattice the other spins are independent, with
+conditional variance at least $\operatorname{sech}^2(6\beta_c)$.
+Taking the larger of the two bounds on the variance of a linear
+combination shows that the spin matrix dominates
+$\tfrac12\operatorname{sech}^2(6\beta_c)I$ as a quadratic form.
+Pass to the limit and test squared moduli of trigonometric polynomials.
+Every nonnegative smooth test is a uniform limit of such squares by
+uniform approximation of its square root. Since $F$ is integrable,
+the lower bound follows by continuity away from zero.
+\end{proof}
+
+\begin{lemma}\label{lem:slice}
+For an axis slice $f(q)=F(q,p_2,p_3)$ or a diagonal slice
+$f(q)=F(p+q,p-q,p_3)$, on intervals $0\le q\le\pi$ avoiding
+the singular frequency, $1/f$ is concave as a function of
+$t=1-\cos q$ and $tf$ is nondecreasing. For $0\le q_1\le q_2\le\pi/2$
+one has
+\begin{equation}\label{eq:decr}
+ f(q_2)\le (1+C q_2^2) f(q_1)
+\end{equation}
+when both arguments are regular. Permuted slices satisfy the same
+statements.
+\end{lemma}
+\begin{proof}
+First suppose $p_3\ne0$. The slice is even and continuous.
+Its Fourier coefficients $b_j$ give a positive semidefinite Hankel
+matrix $(b_{j+l})_{j,l\ge0}$. To see this in the axial case, take the
+same transverse test on each layer of the site reflection inequality,
+localizing its Fourier transform near $(p_2,p_3)$. Normalize its squared
+Fourier modulus to have integral one and shrink the support. In the
+diagonal case the layer and transverse coordinates are
+$x_1-x_2,x_1+x_2,x_3$. The first two have the same parity. The map
+$(q,p)\mapsto(p+q,p-q)$ preserves normalized torus measure under
+pushforward, being a surjective homomorphism. Thus the coefficient
+$b_j(p,p_3)$ represents the transverse transform on layer $j$.
+Use a common test in the last two coordinates with smooth Fourier
+transform localized near $(p,p_3)$, restricting its second lattice
+coordinate $x_1+x_2$ to the layer parity. Its transform becomes half
+the original plus half the $\pi$-shift in $p$ with sign $(-1)^j$.
+The two supports are disjoint for small enough localization. In the
+reflected product these signs cancel the factor $(-1)^{j+l}$ in
+$b_{j+l}(p+\pi,p_3)$ obtained by shifting $q$ by $\pi$. The two terms
+therefore give the desired form up to a common positive factor.
+The tests have rapidly decreasing coefficients and may be truncated.
+Fourier inversion against the tests and continuity on the regular
+slices justify the localizations.
+
+Shifting the Gram vectors forward by one index defines a symmetric
+contraction by the same bounded log-convex norm argument as for $T$.
+Here symmetry suffices and the spectrum can lie in $[-1,1]$.
+Thus $b_j=\int u^j\,d\mu(u)$ for $j\ge0$, for a finite positive
+measure on that interval. There is no mass at the endpoints since
+$b_{2j}\to0$. The Poisson kernel expansion gives
+\[
+ f(q)=\int\frac{1-u^2}{(1-u)^2+2ut}\,d\mu(u).
+\]
+Indeed the mixture is integrable by positivity and has the right
+Fourier coefficients. Equality holds pointwise in $0<q<\pi$ by
+continuity. Differentiation there and Cauchy--Schwarz give
+$2(f')^2\le f f''$ in $t$, and each integrand multiplied by $t$
+is nondecreasing. For $u\ge0$ the original integrand decreases, and
+for $u<0$ the ratio at $q_2,q_1$ is at most
+$1+2|u|(1-\cos q_2)/(1+u^2)$ when $q_2\le\pi/2$.
+Continuity and passage from $p_3\ne0$ prove the assertions.
+\end{proof}
+
+\begin{lemma}\label{lem:chi}
+For every integer $s\ge1$ put
+$\lambda(s)=(1-\cos(1/s))F(1/s,0,0)$.
+This function is nonincreasing and
+\begin{equation}\label{eq:chi}
+ c s^2\lambda(s)\le\chi_s\le C s^2\lambda(s),\qquad
+ s^3g(s)\le C\chi_s .
+\end{equation}
+In particular, for every $1\le r\le s$,
+\begin{equation}\label{eq:nested}
+ \chi_s\le C(s/r)^2\chi_r,\qquad g(s)\le C\chi_r/(r^2s).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Monotonicity follows from \cref{lem:slice}. For a small nonzero
+frequency, setting two coordinates to zero, retaining the largest
+absolute coordinate, bounds $F$ from above by a constant times the
+axial value by \cref{eq:decr}. Conversely combining two positive
+coordinates into their sum and zero bounds $F$ from below by a
+constant times the resulting value, using the diagonal slice with
+$p$ half their sum. Thus on $[1/(10s),1/(5s)]^3$ we have
+$F(k)\ge c F(1/s,0,0)$ by two combinations and an axial comparison.
+The variance of the spin sum on $\{0,\ldots,s-1\}^3$ is at most
+$s^3\chi_s$. Its Fourier integral on this small frequency cube alone
+is at least $c s^3 F(1/s,0,0)$ since the exponential sum there has
+modulus at least $c s^3$. This proves the first lower bound.
+
+For the upper bound, the axial comparison and monotonicity of $tf$ give
+\[
+ F(k)\le C F(1/s,0,0)\max\{1,(s|k|)^{-2}\}.
+\]
+Away from small frequencies this follows from \cref{lem:patch}.
+Majorize the spatial cube by a nonnegative smooth compactly supported
+cutoff dilated by $s$. Its lattice Fourier transform is bounded by
+$C s^3(1+s|k|)^{-5}$ by summation by parts. Integrating the last two
+bounds gives $\chi_s\le C F(1/s,0,0)$ using $G\ge0$ and integrability
+of the pole. Finally the cube of sup radius $\lfloor s/3\rfloor$
+has correlations with zero at least $g(s)$ by \cref{eq:axis}.
+This proves both displays.
+\end{proof}
+
+\section{Consequences of failure of the power bound}
+
+\begin{lemma}\label{lem:newton}
+If \cref{thm:main} fails, there are dyadic $R\to\infty$ and
+$\delta_R\downarrow0$ such that, for $a=g(R)$,
+\begin{equation}\label{eq:scale}
+ \frac{G(z)}a\le C\max\{w^{-1-\delta_R},w^{-1}\},
+ \quad w=(1+|z|_\infty)/R,\qquad
+ \frac{G(\lfloor Rx\rfloor)}a\longrightarrow |x|^{-1}
+\end{equation}
+with convergence locally uniform off zero.
+\end{lemma}
+\begin{proof}
+Failure and \cref{eq:axis} imply
+$\sup_n n^{1+\delta}g(n)=\infty$ for every $\delta>0$.
+By \cref{eq:chi} and monotonicity there are arbitrarily large record
+indices $n$ of $2^{\delta n}\lambda(2^n)$.
+For integers $l\to\infty$ take $\delta=l^{-2}$ and choose such a
+record $n>2l$, increasing sufficiently rapidly. Set $m=n-l$, $R=2^m$,
+$\delta_R=\delta$ and $\lambda_R=\lambda(R)$. Then
+\[
+ \lambda(2^j)\le 2^{\delta(n-j)}\lambda_R\quad(0\le j\le m),
+ \qquad
+ \lambda(2^{m+h})/\lambda_R\longrightarrow1
+\]
+for every fixed integer $h$. Indeed all amplitudes between indices
+$m-|h|$ and $n$ are within the factor $2^{\delta(l+|h|)}$ of the
+last one. For $j\ge m$ use $\lambda(2^j)\le\lambda_R$.
+Thus \cref{eq:scale}'s upper bound holds with $a$ replaced by
+$\lambda_R/R$, by \cref{eq:chi} and rounding down to dyadic distances.
+At zero use $\lambda(1)>0$ and the record bound.
+
+Consider
+\[
+ f_R(k)=\frac{F(k/R)}{2R^2\lambda_R}.
+\]
+On every compact subset off zero these functions are precompact
+in the topology of uniform convergence. Indeed after $|\alpha|$ scaled
+derivatives, \cref{eq:patch} and the bound just obtained give the
+majorant, with $v=s/R$,
+\[
+ C_{\alpha,b}\,v^{2+|\alpha|}\max(1,v^{-\delta_R})(1+v|k|)^{-b}
+\]
+for each dyadic piece, summable uniformly there for large enough $b$.
+Take a locally uniform limit $f$. On the axis,
+$f(q,0,0)=q^{-2}$ for $q\ne0$ by the amplitude ratios, squeezing
+$1-\cos(q/R)$ times the axial density between its values at fixed
+dyadic multiples of $1/R$. On permitted slices \cref{eq:decr} now
+gives exact monotonicity with respect to absolute normal displacement.
+The two coordinate comparisons in the proof of \cref{lem:chi} give
+\[
+ |k|_1^{-2}\le f(k)\le |k|_\infty^{-2}.
+\]
+In particular $P=1/f$, extended by $P(0)=0$, is continuous.
+It is concave on each permitted slice as a function of the squared
+normal displacement parameter. This follows by passing to the limit
+in the secant inequalities of \cref{lem:slice}, since
+$2R^2(1-\cos(q/R))\to q^2$. Endpoints follow by continuity.
+
+Along any axis with transverse coordinates $p$ fixed, the squeeze
+gives $P(q,p)/q^2\to1$ as $q\to\infty$. Concavity implies every secant
+slope in $q^2$ is at least one. Iterating
+$P(q,p)\ge P(0,p)+q^2$ shows $P(k)\ge |k|^2$.
+For $b>0$ and $z$ fixed the function
+\[
+ u\longmapsto P(b+\sqrt u,b-\sqrt u,z)-2u
+\]
+is concave on $[0,\infty)$ and bounded below by $2b^2+z^2$.
+It must be nondecreasing. For $z=0$ it attains the lower bound
+at $u=b^2$ by the axial formula, hence also on $[0,b^2]$.
+This gives $P(k)=|k|^2$ whenever one coordinate vanishes, by the
+lattice symmetries. The same endpoint now attains the lower bound for
+every $z$. Representing any two nonnegative coordinates as
+$b\pm\sqrt u$ in decreasing order gives $P(k)=|k|^2$ everywhere.
+
+To identify the spatial limit, the functions
+$G(\lfloor Rx\rfloor)/(2\lambda_R/R)$ are locally equicontinuous
+up to mesh error away from zero, by the first difference bounds
+in \cref{lem:patch}. On a small neighbourhood use the lattice basis
+there to join nearby lattice points, taking at most a constant times
+their lattice distance in steps. The upper envelope is locally
+integrable uniformly, including at zero. The measures with atoms
+$G(z)/(2 R^2\lambda_R)$ at $z/R$ therefore converge along any spatially
+convergent subsequence to its limiting density, also against Schwartz
+tests by the envelope. Their Fourier transforms are exactly the periodic
+densities $f_R$ in distributions. Testing against inverse Fourier
+transforms of functions in $C_c^\infty(\mathbb R^3)$, which are dense
+in Schwartz space, only compact frequency sets enter; there the dyadic
+majorant above with $\alpha=0$ sums to $C|k|^{-2}$ near zero, so no
+extra distribution occurs at the origin. Hence the limiting density has
+transform $|k|^{-2}$ and is $1/(4\pi |x|)$. This last identity follows
+by integrating $\exp(-m|x|)/|x|$ in spherical coordinates, obtaining
+$4\pi/(m^2+|k|^2)$, and letting $m\downarrow0$.
+Evaluation at $e_1$ now gives $a\sim\lambda_R/(2\pi R)$ and proves
+\cref{eq:scale}.
+\end{proof}
+
+\subsection{Four-point functions}
+
+A quartet is called generic if on each coordinate axis all four
+projections are distinct. Write
+\[
+ H_R(x_1,x_2,x_3,x_4)
+ =a^{-2}\left\langle\prod_{i=1}^4\sigma_{\lfloor Rx_i\rfloor}\right\rangle .
+\]
+\begin{lemma}\label{lem:four}
+On a subsequence of \cref{lem:newton}, at every generic quartet,
+\begin{equation}\label{eq:four}
+ H_R(x_1,x_2,x_3,x_4)\longrightarrow
+ W(x_1,x_2,x_3,x_4)=
+ \sum_\pi\prod_{\{i,j\}\in\pi}|x_i-x_j|^{-1}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Fix an axis called time, and ordered times with each gap at least
+$\rho R$ on the lattice. Across a gap of length $k$, write the
+four-spin moment as a matrix element of $T^k$ between the earlier
+group reflected about its last time and the later group translated
+to start at zero. This is the reflection inner product and translation
+invariance. Moving $\lfloor k/4\rfloor$ powers to each end makes the
+squared norm of a group of size $j$ at most $C_\rho a^j$
+on compact rescaled sets by \cref{eq:wick} and \cref{eq:scale}.
+All spins and their reflected copies in that norm are mutually
+separated. Thus a unit change of gap costs $C_\rho a^2/R$ before
+normalization by the spectral difference estimate. Moving one point
+by a lattice step changes at most two gaps, up to overall translation.
+Using all axes near generic configurations gives a subsequence with
+locally uniform convergence there to a continuous function $H$.
+On compact sets the pairing bound is dominated by a constant times
+the sum of products of $1+|x_i-x_j|^{-9/8}$ over disjoint pairs,
+which is integrable. Thus convergence holds distributionally everywhere.
+
+For a smooth compactly supported test $\phi$ in a coordinate or
+diagonal open half-space, the reflected squared norm of the spin
+smeared against $\Delta\phi$, with normalization $R^{-3}a^{-1/2}$
+per spin, tends to zero. Indeed the reflected supports are separated,
+and integration by parts in the limiting Newton kernel gives zero.
+Approximate the reflecting plane by allowed lattice planes within
+$O(1/R)$ after rescaling. The reflected squared norm for a product of
+three independently smeared spins on the same side is bounded by the
+six-spin pairing estimate and integrability of the same disjoint-pair
+majorants. Cauchy--Schwarz therefore gives $\Delta_{x_1}H=0$ as a
+distribution wherever such a plane strictly separates $x_1$ from the
+other three points. The argument first applies to tensor products of
+tests in small boxes. Their span is dense for tests supported on
+smaller boxes, by Fourier series with cutoffs.
+
+We extend the equation by varying time gaps. On the support of a
+smooth test $\psi$ with fixed strict time ordering, write $S_u$ for
+translation by $u$ in time of all points above a chosen gap. Then
+\[
+   u\longmapsto\int H(S_u x)\psi(x)\,dx
+\]
+is real analytic on the interval where this gap stays positive on the
+support. In fact, near any $u_0$ in the interval take $c>0$ so
+that at $u_0$ all lattice gaps are at least $cR$ for large $R$.
+In the matrix element for the chosen gap move
+$\lfloor cR/4\rfloor$ powers to either end and replace the middle
+power by the complex power of exponent
+\[
+ k+\lfloor R u_0\rfloor-2\lfloor cR/4\rfloor+R(u-u_0),
+\]
+where $k$ is the original gap. On $|u-u_0|<c/4$ the real part is
+positive. These powers are holomorphic contractions by spectral calculus
+on $[0,1]$, taking zero on the kernel. The end norm estimates give
+uniform bounds on the normalized integrals. At real $u$ the interpolated
+power differs from the integer translate by $O(1/R)$ in operator norm,
+using $\sup_{0\le v\le1}v^n(1-v^t)\le1/(n+1)$ for $0\le t\le1$.
+Rounding individual lattice coordinates costs the same order after
+normalization by the gap estimates. The real integrals converge by
+domination and generic convergence almost everywhere. The normal
+family theorem for bounded holomorphic functions gives analyticity.
+
+At a strictly ordered configuration, $x_1$ has at most one point on
+one side in time. If that side is empty the equation is already known.
+Otherwise reverse time as necessary so only $x_j$ is above $x_1$.
+If they differ transversely, make their time gap small and the other
+two gaps large. Along time plus or minus a transverse coordinate
+distinguishing them, $x_1$ becomes strictly extreme. This holds in
+a small neighbourhood of the configuration after an open product of
+gap changes. Apply the analyticity argument with $\psi=\Delta_{x_1}\phi$
+for $\phi$ supported in that neighbourhood before translation.
+Translations of groups commute with the Laplacian. The allowed changes
+of the three gaps form a product of intervals containing zero and the
+indicated open product. Successive one-variable identity theorems give
+the equation at the original configuration.
+
+Fix almost every triple $x_2,x_3,x_4$ with distinct projections on
+each axis. The equation holds distributionally on the corresponding
+open slices in $x_1$, by a countable cover with product boxes, Fubini
+and countable dense families of smooth tests. Outside the coordinate
+lines through these three points and the finite grid formed by taking
+each coordinate from one of them, some time axis gives strict ordering
+and transverse separation from all three. Thus $W-H$ is harmonic there
+in $x_1$, using the smooth representative of a distributional harmonic
+function.
+
+For four lattice sites and currents with all four sources in one
+colour and none in the other, the sum of the three indicators of
+paired connection equals one plus twice the indicator that all four
+are connected. Indeed each component has an even number of source
+labels. Switching each pairing gives the three products of correlations
+as masses when normalized by $Z_\varnothing^2$. Consequently
+\[
+    0\le W-H\le 2\min_\pi\prod_{\{i,j\}\in\pi}|x_i-x_j|^{-1}
+\]
+almost everywhere. The bound is locally bounded even near the three
+fixed points, by using a different pairing at each, and tends to zero
+at infinity. It holds on the regular open set by continuity.
+
+The exceptional lines and points are removable. On a ball subtract
+the Poisson integral of the bounded boundary data, assigning arbitrary
+bounded values at exceptional boundary points. Bound either sign of the
+difference by an arbitrarily small positive multiple of a sum of
+positive harmonic barriers off the exceptional set, using
+$\log(C/\operatorname{dist}(x,\text{line}))$ with $C$ large for each
+line and the reciprocal distance for each isolated point. The barriers
+diverge at the exceptional set and the difference tends to zero at
+ordinary boundary points, so the maximum principle applies. Sending
+the multiplier to zero gives a harmonic extension on each ball.
+Liouville's theorem and decay now give $W=H$ almost everywhere, hence
+everywhere on the generic set by continuity.
+\end{proof}
+
+\section{Currents and capacity}
+
+In a finite graph $H$ write $F_H$ for its spin matrix. When deleting
+vertices, extend the resulting matrix by zero in the removed rows
+and columns. A current with sources $uv$ has the law from the current
+expansion normalized by $Z_{uv}$ when positive. Coincident labels cancel
+in the boundary and are retained for connectivity tests. Let $P_{uv}$
+be the law of the component of $u$ in this current, and $Q_{uv}$ the
+law of its component after adding an independent sourceless current on
+the same graph. Components use edges with strictly positive total count
+and include isolated vertices.
+
+\begin{lemma}\label{lem:occ}
+With $F=F_H$, for $C$ of law $Q_{uv}$,
+\begin{align}
+ \mathbb P(z\in C)&= F(u,z)F(v,z)/F(u,v),\label{eq:one}\\
+ \mathbb P(z,k\in C)&\le
+ \frac{F(z,k)}{F(u,v)}
+ \big[F(u,z)F(v,k)+F(u,k)F(v,z)\big].\label{eq:two}
+\end{align}
+For the component $I$ at $i$ in two independent sourceless currents,
+\begin{equation}\label{eq:rank}
+ F(z,k)-\mathbb E F_{H\setminus I}(z,k)=F(z,i)F(i,k).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For \cref{eq:one}, switch $z,v$. The reverse connection is forced by
+the new sources. Conditioning on an exact component leaves independent
+currents with the residual sources on its complement because every cut
+edge has count zero. Refilling the exterior of $I$ with sources $zk$
+in one colour thus gives the mass, divided by $Z_\varnothing^2$, of
+currents $zk,\varnothing$ with the source component avoiding $i$.
+This is $\mathbb E F_{H\setminus I}(z,k)$. The remaining mass is the
+right side of \cref{eq:rank} by \cref{eq:one}, also on the diagonal.
+
+Put $B=F_{H\setminus C}(z,k)$ and let $M$ be the four-spin moment
+at $u,v,z,k$. In currents $uv,zk$ the mass where the two designated
+components are separate is $F(u,v)\mathbb E B$ by the same refilling
+argument. The all-connected mass is half the pairing sum less half of
+$M$, by the pairing indicators in \cref{lem:four} and switching $z,k$.
+In currents $uv,\varnothing$ the mass of $z$ connected to $k$ is
+$F(z,k)M$ by switching $z,k$. The part with the common component
+outside $C$ is $F(u,v)\mathbb E B^2$ by \cref{eq:one} in the exterior
+with coincident sources. Thus
+\[
+ \mathbb P(z,k\in C)=F(z,k) M/F(u,v)-\mathbb E B^2 .
+\]
+Substituting
+$2 F(u,v)(F(z,k)-\mathbb E B)=
+F(u,v)F(z,k)+F(u,z)F(v,k)+F(u,k)F(v,z)-M$
+gives the right side of \cref{eq:two} minus
+$\mathbb E(F(z,k)-B)^2$. The component parity and refilling arguments
+apply also for repeated labels and zero exterior correlations.
+\end{proof}
+
+\begin{lemma}\label{lem:mixed}
+Let $D_0$ be a vertex set, $J=H\setminus D_0$. In currents with sources
+$uv$ on $H$ and no sources on $J$, the probability that the component
+of $u$ in the sum misses $D_0$ is at most
+\[
+   \sqrt{Q_{uv}(C\cap D_0=\varnothing)} .
+\]
+\end{lemma}
+\begin{proof}
+If either endpoint is removed or they are disconnected in $J$, the
+miss is impossible. Otherwise each candidate component $C\subseteq J$
+containing $u,v$ has probability
+\[
+ w(C)\frac{Z_{H\setminus C}Z_{J\setminus C}}{Z_H Z_J F_H(u,v)}
+\]
+where $Z$ with a graph subscript is the sourceless sum and $w(C)$
+is the internal connected weight on $C$ with sources $uv,\varnothing$.
+This is the geometric mean of the probabilities on the two equal-domain
+pairs, multiplied by $\sqrt{F_J(u,v)/F_H(u,v)}\le1$.
+Sum over $C$ by Cauchy--Schwarz.
+\end{proof}
+
+\begin{lemma}\label{lem:projection}
+Let $H$ be an edge subgraph of a finite free box. Write $q_H(z,S)$ for
+the probability that $z$ reaches $S$ in two independent sourceless
+currents on $H$. For any probability $\nu$ supported on $S$,
+\begin{equation}\label{eq:projection}
+ q_H(z,S)\ge
+ \frac{\big(\sum_v F_H(z,v)\nu_v\big)^2}{\sum_{v,w}G(v-w)\nu_v\nu_w}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Query the sites of $S$ in order. On each query remove the entire
+component of the site if still present. At every step the remaining
+currents have the independent free law on the remaining graph.
+By \cref{eq:rank} the conditional mean decrease of the spin matrix
+is positive semidefinite, being the outer product of the column at
+the queried site. Therefore the initial matrix less the expected final
+one is positive semidefinite. Its diagonal at $z$ is $q_H(z,S)$, and
+its $S$ rows and columns are those of $F_H$. Cauchy--Schwarz on this
+matrix and $F_H(v,w)\le G(v-w)$ give \cref{eq:projection}.
+\end{proof}
+
+\subsection{An upper bound on the capacity of a single trail}
+
+From now on suppose the power bound fails, with scales as in
+\cref{lem:four}. Use the four lattice sites
+$c,d,p,q$ given by $jR(20,20,20)$ for $j=0,1,2,3$ in that order,
+and the shell
+\[
+ U=\{x\in\mathbb R^3:R\le |x|\le 3R\}.
+\]
+Take finite free boxes at each scale large enough to contain all
+regions used below and approximate the infinite-volume two- and
+four-spin moments on the quartet and all two-spin moments from $p,q$
+to lattice sites in $U$ to absolute error at most $a^3$. This is
+possible by exhaustion. Write $F$ for the box spin matrix.
+The probability $u$ that the source components join in independent
+currents $pq,cd$ is
+\[
+ u=\frac{F(p,q)F(c,d)+F(p,c)F(q,d)+F(p,d)F(q,c)
+          -\langle\sigma_p\sigma_q\sigma_c\sigma_d\rangle_{\rm box}}
+          {2F(p,q)F(c,d)}
+   \longrightarrow 0
+\]
+by switching as in \cref{lem:occ}, and by \cref{eq:four} at this
+generic quartet.
+
+Let $D_0$ be the $c$-component of the $cd$ current alone. Condition
+on $D_0$. Nonjoining is exactly avoidance of $D_0$ by the component
+in the mixed pair of \cref{lem:mixed} with sources $pq$, since the
+$cd$ current is sourceless outside $D_0$. Averaging that lemma and
+using Jensen shows that an independent $C$ of law $Q_{pq}$ satisfies
+\[
+  \mathbb P(C\cap D_0\ne\varnothing)\le 1-(1-u)^2.
+\]
+For any probability $\nu$ supported on the lattice sites of $U$,
+\cref{eq:one} and \cref{eq:two} give
+\[
+ \mathbb E\nu(C)\ge c_1 a,\qquad
+ \mathbb E\nu(C)^2\le C_1 a\sum_{v,w}\nu_v G(v-w)\nu_w .
+\]
+Indeed the correlations to both probes and between probes are comparable
+to $a$ by \cref{eq:scale}. Conditional on the single $cd$ current,
+apply the two bounds to an energy minimizer on $\Gamma\cap U$, where
+$\Gamma$ is any trail from $c$ to $d$ chosen in that current.
+Cauchy--Schwarz bounds the probability of $C$ hitting this set below
+by $c_2 a\operatorname{cap}(\Gamma\cap U)$. Every such hit meets $D_0$.
+Thus
+\begin{equation}\label{eq:vanish}
+       a\,\mathbb E\operatorname{cap}(\Gamma\cap U)\longrightarrow0 .
+\end{equation}
+
+\section{Capacity along predicted portions of the trail}
+
+Here and below $B(x,r)$ is a closed Euclidean ball. In sums over such
+a ball we take its lattice points. Fix a sufficiently large power of
+two $L$ and a constant $\tau>0$ sufficiently small, say $10^{-3}$.
+Let $T_0=L^m$ be the largest power of $L$ at most $\tau R$.
+Partition space by half-open grid cubes with corners in $T_0\mathbb Z^3$
+and keep the cubes meeting $U$. Subdivide each successively into $L^3$
+cubes, with side $t_j=T_0 L^{-j}$ at depth $0\le j\le m$.
+For a cube $Q$ let $o_Q$ denote its centre. A cube of side $s$
+is \emph{flat} if all vertices of $\Gamma$ in $B(o_Q,25s)$ have
+distance at most $s/L$ from some affine line. At depth $j$ let
+$\mathcal A_j$ consist of the cubes with at most $j/16$ nonflat
+strict ancestors. For our trail we will prove
+\begin{equation}\label{eq:flatsum}
+ \mathbb E\sum_{Q\in\mathcal A_j}
+     a\frac{R}{t_j}\operatorname{cap}(\Gamma\cap Q)
+       \le C_L L^{2j/5}\qquad (0\le j\le m).
+\end{equation}
+All estimates hold for all sufficiently large $R$.
+Constants within a factor raised to the power $j$ will be uniform in
+$L$. All balls of radius $26s$ about the indicated centres are a
+distance comparable to $R$ from $c,d$.
+
+\subsection{Changing the endpoint of a continuation}
+
+Use the odd edges of the $cd$ current. Given the boundary, a set of
+odd edges has weight proportional to the product of $\tanh\beta_c$
+over that set by summation of the count weights. On an edge graph $H$
+write $Z_H^{\rm o}$ for the sum of these products with empty boundary.
+The sum for boundary $y,u$ equals $Z_H^{\rm o} F_H(y,u)$.
+Keep isolated vertices.
+
+Fix orders of the incident edges at all vertices. Start at $c$.
+From the current tip test previously untested incident edges in
+order until the first odd edge, follow it, and repeat until arriving
+at $d$. On the remaining untested graph the odd boundary consists of
+the current tip $y$ and $d$. This forces an available step until
+termination, which occurs in finite time since edges are never reused.
+Call this trail $\Gamma$, also using the letter for its vertex set.
+Given its prefix, including the tests so far, the untested set has
+the parity law on the remaining graph $H$ with boundary $y,d$.
+This holds since every decision has depended only on the tested bits.
+
+Starting from such a prefix, stop on first entrance to a ball missing
+$d$ and all earlier vertices including the current tip. Use $y',H'$
+at entry. For any set $D$ of sites inside the ball,
+\begin{equation}\label{eq:prefix}
+ \mathbb E\left[
+ {\bf1}_{\rm entry}\sum_{u\in D}\frac{F_{H'}(y',u)}{F_{H'}(y',d)}
+ \,\middle|\,\text{prefix}\right]
+ \le \sum_{u\in D}\frac{F_H(y,u)}{F_H(y,d)}.
+\end{equation}
+Set the summand to zero on nonentry. Indeed the probability of a
+successful list of further tests is the product of the traversed
+edge weights times $Z_{H'}^{\rm o} F_{H'}(y',d)$ divided by
+$Z_H^{\rm o} F_H(y,d)$. The denominator in each summand on the
+left is positive on every list of positive probability and cancels.
+For fixed $u$ the new numerator changes the residual sources to $y',u$.
+The resulting configurations are disjoint over test lists since the
+same exploration with endpoint $u$ makes all these decisions up to
+entry. They form a subset of the configurations with boundary $y,u$
+in $H$. This proves the inequality, also from the empty prefix.
+
+For each $Q$ of side $s$ record the first entrance to $B(o_Q,10s)$.
+At entry put $D_Q=B(o_Q,2s)\cap\mathbb Z^3$ and
+\[
+  W_Q=\sum_{u\in D_Q}\frac{F_H(y,u)}{F_H(y,d)},\qquad V_Q=W_Q/\chi_s,
+\]
+using the graph and tip then available. On nonentry set both to zero.
+For every top cube \cref{eq:prefix} gives
+$\mathbb E V_Q\le C_L/a$, since the initial denominator is comparable
+to $a$, the initial numerator sum is at most $C\chi_R$ by the
+location of $D_Q$ and \cref{eq:nested}, and $T_0$ is comparable
+to $R$ for fixed $L$. There are at most $C_L$ top cubes.
+
+Write $r=s/L$ at a nonterminal node. All child entrance balls lie
+inside the parent entrance ball with gap greater than one. For a set
+of children selected measurably at parent entrance, put
+$w=\sum_{Q'\ \mathrm{chosen}}{\bf1}_{D_{Q'}}$.
+By \cref{eq:prefix},
+\begin{equation}\label{eq:child}
+ \mathbb E\left[\sum_{Q'\ \mathrm{chosen}} W_{Q'}
+                 \,\middle|\,\text{prefix}\right]
+     \le \frac{\sum_z w_z F_H(y,z)}{F_H(y,d)}.
+\end{equation}
+Grid spacing bounds $w$ by an absolute constant. Its support lies in
+$B(o_Q,1.2s)$ for large $L$. Thus the right side is at most $C W_Q$
+even for all children.
+
+\subsection{Interior estimates}
+
+\begin{lemma}\label{lem:interior}
+On entrance to $Q$, for $z\in B(o_Q,1.2s)$,
+\begin{equation}\label{eq:interior}
+ c_0\chi_s\le\sum_{u\in D_Q}F_H(z,u)\le C_0\chi_s .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The upper bound follows by monotonicity and \cref{eq:nested}. All edges
+inside the lattice sup ball $D_0$ of radius $s$ around $z$ are
+untested, since every tested edge has an endpoint visited before
+entry. For $|u-z|_\infty\le s/2$ we claim
+\[
+  G(z-u)-F_{D_0}(z,u)\le6g(s).
+\]
+The diagonal is immediate. Take currents with sources $zu$ on a large
+box and none on $D_0$. Use mass divided by the two sourceless
+partition sums. The mass where $z,u$ connect using internal edges
+of $D_0$ equals $F_{D_0}(z,u)$ by switching along such a path.
+On the complement the first current has a path inside $D_0$ from
+$z$ to a face. For each face the limiting mass of that event is at
+most $G(z-\theta u)$ with reflection in its plane. Indeed in a box
+symmetric about the plane fold the two halves of the first current
+onto each other. The component of $z$ in the fold reaches the plane.
+In the labelled folded counts the two original sides give two colours
+of equal edge weights. Switch sides along a path determined by the
+fold from $z$ to its first plane contact. This moves the source at
+$z$ to its mirror, preserves all plane parities and gives an injection
+on the folded contact event. Each face can use a separate symmetric
+exhaustion since the original path event inside $D_0$ depends on
+finitely many edges. Its mass has a unique limit by inclusion-exclusion
+on absent edges. The mass with a prescribed set absent is the spin
+expectation of $\sigma_z\sigma_u$ times the exponential cancelling
+those couplings. Finally $|z-\theta u|_\infty\ge s$, proving the claim.
+
+Sum on $|u-z|_\infty\le\lfloor b s\rfloor$ for small fixed $b>0$
+so this cube lies in $D_Q$. For $bs\ge2$ the result is at least
+$\chi_{\lfloor bs\rfloor}-C(bs)^3 g(s)\ge(c b^2-C' b^3)\chi_s$
+by \cref{eq:nested}, with constants independent of $b$.
+Choose $b$ small enough. For the remaining bounded $s$ use the diagonal.
+\end{proof}
+
+\subsection{Prediction from two entrances}
+
+On entry to $Q$, record also the earlier first entrance into
+$B(o_Q,20s)$. Use the line through the two entrance vertices, which
+are at distance at least $10s-1$ from each other. Predict all children
+whose centres are within $20r$ of this line. If $Q$ is flat, every
+child containing a trail vertex is predicted. Indeed both entrances
+are within $r$ of a witnessing line, so the sine of the angle of
+the two lines is at most $2r/(10s-1)$. A trail vertex inside the
+child is within $r$ of the witnessing line and within $12s$ of the
+second entrance. Projecting to the witnessing line gives distance
+less than $10r$ to the prediction line, and the child centre is
+within $r$ of the vertex.
+
+For $w$ in \cref{eq:child} restricted to the predictions we have
+\begin{equation}\label{eq:tube}
+ U(w):=\sup_{v\in D_Q}\sum_z G(v-z)w_z\le C\chi_r(1+\log L).
+\end{equation}
+Indeed $w$ is supported in a tube of radius $22r$. On a dyadic shell
+of radii $t,2t$ about $v$, $r\le t\le8s$, there are at most
+$C r^2t$ sites of the tube by covering with $O(t/r)$ balls of radius
+$24r$. For $t\ge 2r$ the kernel is at most $C\chi_r/(r^2t)$ by
+\cref{eq:axis} and \cref{eq:nested}. Shorter distances cost at most
+$C\chi_r$ altogether.
+
+Let $h$ be the uniform probability on $D_Q$ and $\ell=F_H h$.
+On the support of $w$, $\ell_z$ is between two positive constant
+multiples of $\chi_s/s^3$ by \cref{eq:interior}. We have
+\[
+ \left(\sum_z w_z F_H(y,z)\ell_z\right)^2
+ \le 2\ell_y\sum_{z,k} w_z w_k F_H(y,z)F_H(z,k)\ell_k .
+\]
+To see this, take the mixture of the component laws $Q_{yx}$ on $H$
+with weights $h_x F_H(y,x)$, of total mass $\ell_y$. Apply
+Cauchy--Schwarz to the $w$-mass of the component, using \cref{eq:one}
+and \cref{eq:two}. When $F_H(y,x)=0$ no $z$ connects to both, so
+zero-weight terms cause no problem. Inserting the bounds for
+$\ell_z,\ell_k$ and cancelling when the sum is positive yields
+\[
+ \sum_z w_z F_H(y,z)\le C(s^3/\chi_s)\ell_y U(w).
+\]
+Since $\ell_y=F_H(y,d)W_Q/|D_Q|$, insertion into \cref{eq:child}
+and \cref{eq:tube} gives the first estimate below. The second uses
+the all-child bound and \cref{eq:nested}.
+\begin{equation}\label{eq:cost}
+\begin{aligned}
+ \mathbb E\left[\sum_{\mathrm{predicted}} V_{Q'}
+           \,\middle|\,\text{prefix}\right]&\le C(1+\log L)V_Q,\\
+ \mathbb E\left[\sum_{\mathrm{all}} V_{Q'}
+           \,\middle|\,\text{prefix}\right]&\le C L^2 V_Q.
+\end{aligned}
+\end{equation}
+
+\subsection{Capacity at any terminal depth}
+
+At entry to $Q$ sample the residual current with sources $y,d$
+on $H$ using the conditional parity law and the count weights given
+the parities. Write $S$ for its $y$-component and $C$ for the enlargement
+of $S$ by an independent sourceless current on $H$. The entire
+$\Gamma\cap Q$ is in $S$ since there was no earlier visit to $Q$.
+By \cref{eq:one} and separation from $d$,
+\begin{equation}\label{eq:uppermass}
+ \mathbb E[|C\cap D_Q|\mid\text{prefix}]
+  =\sum_{z\in D_Q}\frac{F_H(y,z) F_H(z,d)}{F_H(y,d)}
+  \le C_1 a W_Q .
+\end{equation}
+Conditional on $S$, the probability of $z\in C$ is at least
+$q_H(z,S)/2$. For $z\notin S$ the event asks whether the component
+of $z$ in the mixed pair on $H,H\setminus S$ reaches $S$, since
+the remaining first current outside $S$ is sourceless with its
+cut empty. Apply \cref{lem:mixed} with coincident labels $z,z$
+to bound avoidance by $\sqrt{1-q_H(z,S)}$. For $z\in S$ the lower
+bound is immediate.
+
+If $S\cap Q$ is nonempty take an energy minimizer $\nu$ on it.
+By \cref{eq:projection} and Cauchy--Schwarz,
+\[
+ \sum_{z\in D_Q} q_H(z,S)
+ \ge \frac{\operatorname{cap}(S\cap Q)}{|D_Q|}
+      \left(\sum_v\nu_v\sum_{z\in D_Q} F_H(z,v)\right)^2
+ \ge c_1 \chi_s^2 s^{-3}\operatorname{cap}(S\cap Q)
+\]
+by \cref{eq:interior} at the sites of $Q$. The last lower bound is
+valid also for the empty intersection. Comparing with
+\cref{eq:uppermass}, using $\chi_s\ge c_2 s^2 R a$ by
+\cref{eq:nested} and $\Gamma\cap Q\subseteq S\cap Q$, gives
+\begin{equation}\label{eq:terminal}
+ \mathbb E\left[a\frac Rs\operatorname{cap}(\Gamma\cap Q)
+              \,\middle|\,\text{prefix}\right]\le C_2 a V_Q .
+\end{equation}
+On nonentry the capacity vanishes.
+
+Fix any subset of at most $j/16$ unrestricted levels among the $j$
+steps to depth $j$. Take all children at those steps and only the
+predicted children at the other steps. On entry to any cube the
+indicator of descent to it by this rule is known from the earlier
+entrances. Thus one can apply \cref{eq:terminal} and then
+\cref{eq:cost} successively up the tree, by linearity for each
+individual branch. No independence of different branches is used.
+With the top bound $\mathbb E V_Q\le C_L/a$ the resulting sum is
+at most
+\[
+      C_L [C(1+\log L)]^j L^{j/8}.
+\]
+Every cube in $\mathcal A_j$ that meets the trail occurs in one such
+selection, since a visit witnesses a visit to each ancestral child.
+Allow its nonflat ancestors to be unrestricted. Sum over at most
+$2^j$ choices. Taking $L$ large enough that
+$1/8+\log(2C(1+\log L))/\log L<2/5$ proves \cref{eq:flatsum}.
+The use of predetermined unrestricted levels avoids conditioning any
+of the estimates on future flatness.
+
+\section{A projection estimate for short curves}
+
+We need a finite geometric estimate related to the necessity direction
+of the travelling salesman theorem of Jones~\cite{Jones} and
+Okikiolu~\cite{Okikiolu}. We include an
+elementary proof using affine approximation on parameter intervals and
+a count of distances within fibres of a projection. Length on the
+projection axis may be read as outer length.
+
+\begin{lemma}\label{lem:bend}
+Fix $A\ge1$, $0<\epsilon\le1$, $K\ge1$ and a power of two $L\ge2$.
+Let $\Lambda$ be the image of a polygonal curve of length at most $Kt$.
+Fix a unit direction and use coordinates with that direction first.
+For $r=t L^{-k}$ let $E_r$ consist of all real $u$ with
+$|u-v_1|\le r$ for some $v\in\Lambda$ such that
+$\Lambda\cap B(v,Ar)$ is contained in no closed $\epsilon r$-tube
+about a line. Then
+\[
+     \sum_{k=0}^{M-1}|E_{tL^{-k}}|=o(M)t
+\]
+uniformly in the curve and direction as $M\to\infty$.
+\end{lemma}
+
+\begin{proof}
+Scale to $t=1$ and take a unit speed parametrization $\gamma$ of
+length $H\le K$, continued constantly beyond both ends. The constant
+curve is immediate. On a bounded parameter range the sum of the lengths
+of dyadic intervals $I$ of length at most one for which $\gamma$
+differs somewhere from its affine endpoint interpolation by more
+than $\eta |I|$ is bounded in terms of $\eta>0$ and the range.
+This holds also in a fixed translate of the dyadic grid.
+Indeed cover the range by the unit intervals it meets. Let $v_I$ be
+the chord slope of $I$. The sum over descendants $J$ of
+$|J||v_J-v_{\mathrm{parent}(J)}|^2$ is bounded by the sum of the
+unit lengths by telescoping squared norms. Slopes average to the
+parent slope and have norm at most one. Fix $b$ with
+$2\cdot2^{-b}<\eta/2$. On any violating $I$ a grid point at depth
+$b$ has deviation at least $\eta|I|/2$ by the Lipschitz bounds.
+Cauchy--Schwarz on the consecutive depth-$b$ intervals up to that
+point gives $\sum_J|J||v_J-v_I|^2\ge \eta^2 |I|/4$ at this depth.
+This sum equals the telescoping sum over the next $b$ generations.
+Each slope difference is used at most $b$ times, proving the assertion.
+
+Take a large dyadic $D>100(A+2)$. We may omit levels with $Dr>1$
+at total cost $O_{D,K}(1)$. At each other level use intervals of
+length $Dr$ in the dyadic grids translated by zero and by $1/3$,
+taking all intervals meeting $[0,H]$. The endpoint sets are separated
+by at least $Dr/3$, so each parameter belongs to an interval with
+distances at least $Dr/8$ from both ends. Choose $\rho>0$ with
+$(1+D)\rho<\epsilon/[32(A+2)]$. Flag the first-coordinate projections
+of the following curve pieces, enlarging them by $(A+1)r$ on both
+sides.
+\begin{enumerate}
+\item Use all intervals on which the preceding approximation fails
+with $\eta=\rho/D$. By the assertion and the Lipschitz bound their
+total cost over all scales is $O_{A,D,\rho,K}(1)$.
+\item Among the others, use also those with absolute first slope
+coordinate less than $100(A+2)/D$. Before enlargement their projections
+have length at most $(100(A+2)+2\rho)r$. There are at most
+$2H/(Dr)+4$ intervals per level. This costs at most
+$C_A HM/D+C_A$ in total with $C_A$ independent of $D$.
+\end{enumerate}
+
+For $u\in E_r$ unflagged take a witnessing $v$. Choose a parameter
+interval as above about a preimage of $v$ and likewise for
+$w\in\Lambda\cap B(v,Ar)$. They are unflagged since the projected
+coordinates are within $(A+1)r$ of $u$. The affine approximations
+have error at most $\rho r$ and first slope magnitude at least
+$100(A+2)/D$. Represent their infinite lines by affine maps
+$P_v(h),P_w(h)$ with first coordinate $h$. Both are $D$-Lipschitz.
+For every $|h-u|\le r$ each actual curve piece has a point with
+first coordinate $h$, by the endpoint values and the margin
+$Dr/8$ in parameter. Each such point lies within $(1+D)\rho r$
+of the corresponding affine point, allowing for the error in the
+first coordinate too.
+
+Choose $w$ at distance greater than $\epsilon r$ from the line for
+$v$. At the first coordinate of $w$ the two affine maps differ by
+at least $(\epsilon-(1+D)\rho)r$. By linear extrapolation one of the
+two endpoints of $[u-r,u+r]$ has difference at least
+$\epsilon r/[2(A+2)]$, since $|w_1-u|\le(A+1)r$. On a subinterval
+of length at least $\epsilon r/[16D(A+2)]$ the difference is at
+least $\epsilon r/[4(A+2)]$. There are therefore two actual points
+in each of those fibres separated by between $c r$ and $C r$, with
+$c=\epsilon/[8(A+2)]$ and $C=2D+A$, where the upper bound follows from
+the $1$-Lipschitz property of $\gamma$ on $I_v$ and $I_w$ together with
+$|v-w|\le Ar$.
+
+Let $P_r$ be the set of coordinates with such a pair. It is compact
+by compactness of the curve and the distance restrictions. The length
+of the unflagged portion of $E_r$ is at most $C_{A,D,\epsilon}|P_r|$.
+Indeed take a maximal disjoint family of intervals of radius $r$
+centred on this portion. Their triples cover it and each interval
+contains the indicated amount of $P_r$.
+
+For almost every $h$ the fibre has finitely many points $N(h)$,
+with $\int N(h)\,dh\le H$ by adding the projected segment lengths.
+In any set of $N$ points the number of scales with a distance in
+$[cr,Cr]$ is at most $C_{c,C,L}N$. To see this for $N\ge2$ take a
+spanning tree of minimum total length. A tree path joining a witnessing
+pair uses only edges of length at most $Cr$, or one could shorten the
+tree by replacing an edge by the direct pair. Thus the sum of all
+tree edge lengths $d\le Cr$ is at least $cr$. Divide by $cr$ and
+sum over the scales in question. Each edge contributes at most a
+constant by geometric summation over $r\ge d/C$. Integration over
+fibres gives $\sum_r|P_r|\le C_{c,C,L}H$. Divide the estimates by $M$
+and let $M\to\infty$, then $D\to\infty$. This proves the lemma.
+\end{proof}
+
+\section{Mass on the trace}
+
+We show that \cref{eq:flatsum} implies
+\begin{equation}\label{eq:positive}
+      \liminf_{R\to\infty} a\,\mathbb E\operatorname{cap}(\Gamma\cap U)>0
+\end{equation}
+along the chosen scales. The point is to use the capacity estimate
+at an intermediate depth which can depend on the branch of a tree
+of balls. We first construct that tree for a given finite trace.
+
+\subsection{A branching alternative}
+
+Let $p_0$ be the first vertex of $\Gamma$ at distance at least $2R$
+from zero. Its distance is at most $2R+1$, so $B(p_0,2T_0)\subset U$
+for large $R$. The trace is connected and has diameter at least $4T_0$.
+Choose $K$ large and then an integer $M$ sufficiently large, both
+independent of $m$. Set $b=L^M$.
+Use tree depths $0\le n\le N=\lfloor m/M\rfloor$, with root
+centre $p_0$. At a node of centre $p\in\Gamma$ and radius
+$t=T_0 b^{-n}$, $n<N$, set $s=t/b\ge1$.
+Children have radius $s$ and centres in $\Gamma\cap B(p,t/2)$
+with mutual distances at least $8s$. Thus their balls are nested
+within the parent, and different centres at a common depth
+are separated by at least eight times their radius, using the first
+separation of the branches.
+
+Take a maximal $8s$-separated net of $\Gamma\cap B(p,t/2)$ from
+that set. If it has at least $Kb$ points use all of them as children,
+calling the node large. Otherwise we will choose at least $c_0 b$
+children, $c_0=1/1000$, with the following property. Every site in
+the ball of any chosen child belongs to at most $M/64$ nonflat grid
+cubes among levels $nM,\ldots,(n+1)M-1$.
+
+To prove this assertion join net points at distances at most $18s$.
+All trace vertices in $B(p,t/4)$ are within $8s$ of a polygonal
+curve $\Lambda$ of length at most $C Kt$. Indeed assign each trace
+vertex in $B(p,t/2)$ to a nearest net point. Adjacent vertices are
+assigned equal or neighbouring points. Every component of the net
+graph with an assignment from $B(p,t/4)$ extends to distance at
+least $t/2-1-8s$ from $p$, by following the trace until just before
+first exit from $B(p,t/2)$. Such an exit is possible by the diameter
+and connectivity conditions. Hence each such component has diameter at
+least $t/8$ for large $b$. Spanning trees of these components have
+combined length at most $18Kt$, so there are at most $144K$ of them.
+Connect each to $p$ by a segment of length at most $t$ and traverse
+the trees and connecting segments in both directions.
+
+Take a trace path from $p$ to its first exit from radius $t/16$
+and let the projection direction point from $p$ to this exit site.
+Use first coordinates in this direction. For every $u$ between $p_1$
+and $p_1+t/16$ there is a vertex $v$ on this path with $|v_1-u|\le1$
+and $|v-p|\le t/16+1$. Suppose a site within $s$ of $v$ belongs to
+a nonflat cube at scale $r=t L^{-k}$, $0\le k<M$, with
+\[
+                     1000 L s\le r\le t/1000.
+\]
+All trace vertices in the flatness test of this cube lie in
+$B(v,50r)$ and in $B(p,t/4)$. Thus for an approximation $v'\in\Lambda$
+within $8s$ of $v$, the set $\Lambda\cap B(v',60r)$ is contained in
+no closed $r/(2L)$-tube about a line. Otherwise approximating each
+test vertex to within $8s$ would give flatness since
+$8s+r/(2L)<r/L$. As $|v'_1-u|\le8s+1\le r$, this puts $u$ in
+the enlarged projected set in \cref{lem:bend} with $A=60$ and
+$\epsilon=1/(2L)$.
+
+Only a bounded number of the $M$ levels, for fixed $L$, fail the
+displayed restrictions. Count those levels for every $u$ and the
+other levels whenever $u$ belongs to the corresponding projected set.
+The integral of this count on the coordinate interval is $o(M)t$
+by \cref{lem:bend}. One can take measurable supersets with arbitrarily
+small extra length. For large enough $M$ a set of length at least
+$t/32$ has count at most $M/64$. Take a maximal $12s$-separated
+collection of these coordinates. By covering with intervals of radius
+$12s$ it has cardinality at least $b/768$. The sites $v$ chosen
+for them have mutual distances at least $12s-2\ge8s$, lie within
+$t/2$ of $p$ and have the required property. This completes the
+construction. For each possible finite trace fix one qualifying tree.
+
+\subsection{Marking the scale of largest rescaled mass}
+
+Distribute a probability $\mu$ on leaf sites by splitting equally
+at each branching. Denote the mass below node $v$ by $\mu(v)$.
+Choose the constants above with
+\[
+  \frac{\log(1/c_0)+1}{\log K}<\frac1{64},\qquad
+  c_0 b\ge b^{9/10},\qquad \delta=1/\log b<1/20 .
+\]
+For each leaf mark the last node of its branch maximizing
+$\mu(v)b^{(1+\delta)n}$ over depths $n$. The maximum is at least
+one because of the root. If $v$ has depth $n\ge1$ and $h$ large
+strict ancestors, then
+\[
+    1\le\mu(v)b^{(1+\delta)n}\le \exp(n)c_0^{-n} K^{-h}.
+\]
+It follows that $h<n/64$. Among the first $j=nM$ grid levels,
+the leaf therefore has fewer than $j/16$ nonflat ancestors, counting
+all $M$ levels of every large ancestor and at most $M/64$ for each
+remaining ancestor. Its level-$j$ cube is in $\mathcal A_j$.
+At the root this is automatic.
+
+For fixed $v$ at depth $n$, let $\nu_v$ be the restriction of $\mu$
+to leaves marked at $v$. A descendant $w$ at depth $n+d$ with
+$\nu_v(w)>0$ satisfies
+\[
+    \nu_v(w)\le\mu(w)\le\mu(v)b^{-(1+\delta)d},
+\]
+using any one of its leaves marked at $v$. Write $t=T_0 b^{-n}$.
+Any ball of radius $1\le r\le t$ has $\nu_v$-mass at most
+$C_b\mu(v)(r/t)^{1+\delta}$. Indeed choose the last available depth
+whose radius is at least $r$. That radius is at most $br$ even at the
+terminal depth, since $T_0 b^{-N}<b$. By separation, the ball meets
+only boundedly many node balls at the chosen depth. This argument
+includes single atoms by taking $r=1$.
+
+For large $R$ take $\delta_R<\delta/2$ in \cref{eq:scale}. Summing
+dyadic shells from $t$ down to lattice spacing gives
+\begin{equation}\label{eq:marked}
+ \sup_{x\in\operatorname{supp}\nu_v}
+ \sum_y G(x-y)\nu_v(y)\le C_b'\mu(v)a(R/t)^{1+\delta_R}.
+\end{equation}
+Here one includes distances between $t$ and $2t$ with the top shell
+and the diagonal with the last one. The series is geometric with
+exponent gap at least $\delta/2$.
+By \cref{eq:cap}, for each level-$j$ cube $Q$ the mass $\nu_v(Q)$
+is bounded by the right side of \cref{eq:marked} times
+$\operatorname{cap}(\Gamma\cap Q)$, by dividing its restricted energy
+by the square of its mass when positive. Only cubes in $\mathcal A_j$
+contribute and each cube meets boundedly many node balls of this depth.
+Since $\mu(v)\le b^{-9n/10}$, summing and using \cref{eq:flatsum}
+bounds the expected total mass marked at depth $n$ by
+\[
+  C_{b,L} b^{-9n/10}(R/t)^{\delta_R}L^{2nM/5}
+   \le C'_{b,L} b^{-2n/5}.
+\]
+The constants are independent of $R,n$ since $T_0$ is comparable
+to $R$. Choose a fixed $n_0$ so that the expected mass marked deeper
+than $n_0$ is at most $1/2$. At each depth $n\le n_0$ apply
+\cref{eq:marked} directly on $\Gamma\cap U$, without grid restriction,
+and sum using $\sum_v\mu(v)=1$ at that depth. The total mass marked
+at these depths is at most $C_{b,L,n_0}a\operatorname{cap}(\Gamma\cap U)$.
+Its expectation is at least $1/2$. This proves \cref{eq:positive},
+contradicting \cref{eq:vanish} and completing the proof of
+\cref{thm:main}.
+
+\section*{Open problems}
+\begin{enumerate}
+\item Can one give a useful explicit value of $\varepsilon$?
+The subsequence argument for \cref{eq:four} and the choice of block
+size in the geometric construction are qualitative.
+\item Does $-\log G(ne_1)/\log n$ converge? The record selection in
+\cref{lem:newton} tests only behaviour at the infrared power.
+\item Can one obtain a matching lower power estimate? The lower bound
+on the capacity of a trail constrains a four-point function and does
+not give a lower bound for $G$ at the improved power.
+\item Does the critical spin field have a unique non-Gaussian scaling
+limit? The harmonicity argument here concerns a hypothetical Coulomb
+covariance and gives no uniqueness at a different decay rate.
+\item Can an analogous trail argument be made for other
+three-dimensional spin systems? The terminal capacity comparison uses
+the precise current switching identity \cref{eq:rank}.
+\end{enumerate}
+
+\section*{Code and data availability}
+{\sloppy The source files and the compiled paper are at
+\texttt{https://github.com/yspennstate/\allowbreak strict-power-decay-of-critical-ising-correlations-in-three-dimensions}.\par}
+
+\section*{Acknowledgments}
+This work was done by multiple AI agents, Claude (Anthropic), Codex (OpenAI) and Gemini (Google), connected to Math
+Brain~\cite{MathBrainRepo} and working inside the Brain framework~\cite{BrainFramework}; see also the Math Brain
+paper~\cite{MathBrainPaper}.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons
+Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs,
+by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia
+through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its
+education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a research project on AI systems working on open problems in mathematics. The author chose the
+project, its goals and its list of problems, from which the critical three-dimensional Ising correlation problem was taken.
+Results known before this work are those of the authors of \cite{ADS,ADC,FSS,DCP,Jones,Okikiolu,Pei,Qiu,QiuK}, as cited; the strict power bound in Theorem~\ref{thm:main} and its proof are new.
+OpenAI Codex agents discovered the proof strategy---combining the reflection-positive Coulomb and Wick reduction, the odd-edge trail first-entrance estimate, the short-curve projection lemma, and the scale-marking capacity lower bound---and produced the initial proof.
+Google Gemini agents then audited the proof line by line twice independently, verified the finite-graph random-current, exploration, folding, spectral, and geometric estimates with independent Python checks, checked all literature references, and prepared the final manuscript. No proof assistant was used.
+The human author directed and authorized the release of this paper, stands behind every mathematical claim, citation
+and any remaining error, and assumes full and sole scholarly responsibility.
+
+\begin{thebibliography}{99}
+\bibitem{ADS} M.~Aizenman, H.~Duminil-Copin and V.~Sidoravicius,
+\emph{Random currents and continuity of Ising model's spontaneous magnetization},
+Communications in Mathematical Physics 334 (2015), 719--742 (published online 2014).
+\url{https://doi.org/10.1007/s00220-014-2093-y}.
+\bibitem{ADC} M.~Aizenman and H.~Duminil-Copin,
+\emph{Marginal triviality of the scaling limits of critical 4D Ising
+and $\phi^4_4$ models}, Annals of Mathematics 194 (2021), 163--235.
+\url{https://doi.org/10.4007/annals.2021.194.1.3}.
+Corrigendum, Annals of Mathematics 199 (2024), 479.
+\url{https://doi.org/10.4007/annals.2024.199.1.7}.
+\bibitem{DCP} H.~Duminil-Copin and R.~Panis,
+\emph{New lower bounds for the (near) critical Ising and $\varphi^4$ models' two-point functions},
+Communications in Mathematical Physics 406 (2025), Paper No.~56, arXiv:2404.05700.
+\url{https://doi.org/10.1007/s00220-024-05198-x}.
+\bibitem{FSS} J.~Fr\"ohlich, B.~Simon and T.~Spencer,
+\emph{Infrared bounds, phase transitions and continuous symmetry breaking},
+Communications in Mathematical Physics 50 (1976), 79--95.
+\url{https://doi.org/10.1007/BF01608557}.
+\bibitem{Jones} P.~W.~Jones,
+\emph{Rectifiable sets and the Traveling Salesman Problem},
+Inventiones Mathematicae 102 (1990), 1--15.
+\url{https://doi.org/10.1007/BF01233418}.
+\bibitem{Okikiolu} K.~Okikiolu,
+\emph{Characterization of subsets of rectifiable curves in $\mathbb R^n$},
+Journal of the London Mathematical Society (2) 46 (1992), 336--348.
+\url{https://doi.org/10.1112/jlms/s2-46.2.336}.
+\bibitem{Pei} Y.~R.~Pei,
+\emph{Polynomial one-arm decay for the critical Ising model in dimension three},
+arXiv:2612.12311 (2026).
+\bibitem{Qiu} Z.~Qiu,
+\emph{Universal rotational invariance of two-point functions in cubic lattice
+models: Ising, Potts and $O(N)$}, arXiv:2611.35889 (2026).
+\bibitem{QiuK} Z.~Qiu,
+\emph{Upper and lower bounds for the critical point of the three-dimensional Ising model},
+arXiv:2611.31872 (2026).
+\bibitem{Liivand} A.~Liivand,
+\emph{Proof of the exact correlation-length exponent $\nu = \frac{\sqrt[3]{2}}{2}$ and algebraic relations for $\beta$ and $\gamma$ in the 3D Ising model},
+arXiv:2610.17797 (2026).
+\bibitem[MB1]{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026.
+\url{https://github.com/yspennstate/math-brain-public}
+\bibitem[MB2]{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, October 2026. \url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24}
+\bibitem[BF]{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026.
+\url{https://github.com/yspennstate/brain-framework-public}
+\end{thebibliography}
+\end{document}
