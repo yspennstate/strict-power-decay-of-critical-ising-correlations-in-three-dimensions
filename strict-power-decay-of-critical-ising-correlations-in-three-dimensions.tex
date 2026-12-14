@@ -1417,7 +1417,11 @@ $-3/2$ without using \cref{thm:main}. The argument compares the
 inequality~\cref{eq:dcp} with an upper bound for $g$ that carries the
 same weighted sum in its denominator. The upper bound comes from linear
 prediction of spin averages across the boundary of a cube, an idea of
-Huang~\cite[Proposition~7.1]{Huang}.
+Huang~\cite[Proposition~7.1]{Huang}. \Cref{lem:cut} below is his
+Proposition~7.1 combined with the first step of the proof of his
+Corollary~7.2, stated for a general separating set; \cref{lem:fourierlow},
+the comparison of the scales $R$ and $20R$ and \cref{thm:lower} do not appear
+in~\cite{Huang}.
 
 For $0<\beta<\beta_c$ and $s\ge0$ write $G_\beta(x)=\langle\sigma_0\sigma_x\rangle_\beta$,
 $g_\beta(n)=G_\beta(ne_1)$,
@@ -1432,7 +1436,7 @@ $\beta_c/2\le\beta<\beta_c$ the correlations decay exponentially
 The constants below do not depend on $\beta$ in this range or on the
 scales. Besides \cref{eq:axis} we use the sliding-scale infrared bound
 of Aizenman and Duminil-Copin~\cite[Theorem~5.6]{ADC}: for
-$1\le s\le t$ and $\beta\le\beta_c$,
+$1\le s\le t$ and $\beta_c/2\le\beta\le\beta_c$,
 \begin{equation}\label{eq:sliding}
  \chi_t\le C(t/s)^2\chi_s .
 \end{equation}
@@ -1486,7 +1490,7 @@ For finitely supported real vectors $f,h$ on $\mathbb Z^3$ write
 $G(f,h)=\sum_{x,y}f(x)G(x-y)h(y)$, and use the same notation on finite
 graphs.
 
-\begin{lemma}[cf.\ {\cite[Proposition~7.1]{Huang}}]\label{lem:cut}
+\begin{lemma}[{\cite[Proposition~7.1 and the proof of Corollary~7.2]{Huang}}]\label{lem:cut}
 Let $\Gamma$ be a finite graph with ferromagnetic couplings and free
 boundary conditions, let $D$ be a nonempty set of vertices, and let
 $f,h\ge0$ be supported in two distinct components of the graph obtained
@@ -1535,7 +1539,8 @@ smooth nonnegative function on $\mathbb R^3$, not identically zero,
 supported in $[-1,1]^3$, and let $f$, $h$ be the restrictions of $\phi(\cdot/R)$ and
 $\phi((\cdot-8Re_1)/R)$ to $\mathbb Z^3$, each normalized to total mass
 one. Let $D=\{x:|x|_\infty=4R\}$. By \cref{lem:cut} applied in boxes
-and free exhaustion~\cite{ADS},
+and the monotone convergence of free-boundary correlations in increasing
+boxes, which follows from Griffiths' inequality~\cite{Griffiths67},
 \begin{equation}\label{eq:cutapplied}
  2G(f,h)\le\sup_b\frac{G(b,f+h)^2}{G(b,b)} .
 \end{equation}
@@ -1568,7 +1573,7 @@ of the empty set is zero). Two estimates hold uniformly in $k$:
  \sum_sd_s\big(1+s^2\omega(k)\big)^{-2}\le C F(k).
 \]
 For the first, a site $x$ with $|x|_1=j\le R$ enters at some $s\le2(1+j)$,
-the $\ell^1$ sphere of radius $j$ has at least $cj^2$ sites, and
+the $\ell^1$ sphere of radius $j$ has at least $c(1+j)^2$ sites, and
 $G(x)\ge g(j)$ by \cref{eq:axis}. For the second, let
 $N=\lfloor1/|k|_\infty\rfloor$ when $0<|k|_\infty\le1$. The terms with
 $s\le N$ sum to at most $\chi_N$, and by \cref{eq:sliding} the others sum
@@ -1683,8 +1688,8 @@ Theorem~\ref{thm:main} and tested extensions, two studied the exact form of the 
 studied the pressure of the cubic model. The reports share inputs and are not independent confirmations.
 No run found an error in the proof of Theorem~\ref{thm:main}; the reference and wording corrections they
 proposed are included. The lower bound of \cref{sec:lower} was proposed in the first run. Three Claude agents checked its proof independently and its external inputs
-against the cited sources. Two independent line-by-line audits by a
-Google Gemini agent found no gap in it.
+against the cited sources. A Google Gemini agent audited it line by
+line twice and found no gap in it.
  Bibliographic data and theorem numbers of cited results were checked
 against the published records and the arXiv sources. The conditional and proposed results of the runs
 are not stated as theorems here. The agents shared notes and results through Math Brain. No proof
